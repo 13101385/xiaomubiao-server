@@ -121,6 +121,35 @@ async function start() {
   try {
     await db.init();
 
+    // 磁盘治理测量（2026-11-28，只读）：DB 文件大小、空页、各大表占用，日志前缀 [DBSIZE]，不改任何数据
+    try {
+      const fsd = require('fs');
+      const dbDir = path.dirname(config.db.path);
+      let diskFree = -1;
+      try { const sf = fsd.statfsSync(dbDir); diskFree = sf.bavail * sf.bsize; } catch (e) {}
+      const fileSize = fsd.statSync(config.db.path).size;
+      let walSize = 0;
+      try { walSize = fsd.statSync(config.db.path + '-wal').size; } catch (e) {}
+      const pc = await db.getSql('PRAGMA page_count');
+      const fc = await db.getSql('PRAGMA freelist_count');
+      const ps = await db.getSql('PRAGMA page_size');
+      console.log('[DBSIZE] file=' + fileSize + ' wal=' + walSize + ' pageCount=' + (pc && pc.page_count) + ' freelist=' + (fc && fc.freelist_count) + ' pageSize=' + (ps && ps.page_size) + ' diskFree=' + diskFree);
+      const blobs = await db.getSql('SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(data)),0) AS bytes FROM poster_blobs');
+      console.log('[DBSIZE] poster_blobs n=' + (blobs && blobs.n) + ' bytes=' + (blobs && blobs.bytes));
+      const pl = await db.getSql('SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(content)),0)+COALESCE(SUM(LENGTH(config)),0) AS bytes FROM posters');
+      console.log('[DBSIZE] posters n=' + (pl && pl.n) + ' textBytes=' + (pl && pl.bytes));
+      const top = await db.allSql('SELECT account_id, COUNT(*) AS n FROM posters GROUP BY account_id ORDER BY n DESC LIMIT 8');
+      console.log('[DBSIZE] posters by account: ' + (top || []).map(r => r.account_id + '=' + r.n).join(' '));
+      const fam = await db.getSql('SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(payload)),0) AS bytes FROM family_data');
+      console.log('[DBSIZE] family_data n=' + (fam && fam.n) + ' bytes=' + (fam && fam.bytes));
+      const ana = await db.getSql('SELECT COUNT(*) AS n FROM analytics_events');
+      const exa = await db.getSql('SELECT COUNT(*) AS n FROM exams');
+      const usr = await db.getSql('SELECT COUNT(*) AS n FROM users');
+      console.log('[DBSIZE] analytics_events=' + (ana && ana.n) + ' exams=' + (exa && exa.n) + ' users=' + (usr && usr.n));
+    } catch (e) {
+      console.warn('[DBSIZE] 测量失败（不影响启动）:', e.message);
+    }
+
     // PM-87：异步生成与进程脱钩后，上个进程中断遗留的 generating 记录不会自己完成，
     // 启动时统一置 failed 并写明原因，家长可在「我的试卷」里一键重试
     try {

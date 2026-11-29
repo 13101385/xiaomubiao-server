@@ -19,6 +19,7 @@ async function init() {
     db = new sqlite3.Database(config.db.path, (err) => {
       if (err) return reject(err);
       console.log('[DB] Connected to SQLite:', config.db.path);
+ 
       createTables().then(resolve).catch(reject);
     });
   });
@@ -43,7 +44,7 @@ function createTables() {
     // 用户行为埋点：小程序 utils/track 攒批上报（POST /api/analytics/events），只存枚举/计数型元数据，props 为 JSON 文本
     'CREATE TABLE IF NOT EXISTS analytics_events (id INTEGER PRIMARY KEY AUTOINCREMENT, account_id TEXT DEFAULT \'\', child_id TEXT DEFAULT \'\', session_id TEXT DEFAULT \'\', event TEXT NOT NULL, props TEXT DEFAULT \'{}\', client_ts INTEGER DEFAULT 0, server_ts INTEGER NOT NULL, app_version TEXT DEFAULT \'\')',
     // 家庭核心数据云端快照（1.5.69 信任修复）：孩子/任务/积分等本地数据的云端备份，一账号一行，payload 为前端全量快照 JSON
-    'CREATE TABLE IF NOT EXISTS family_data (account_id TEXT PRIMARY KEY, payload TEXT NOT NULL, updated_at INTEGER NOT NULL)'
+    'CREATE TABLE IF NOT EXISTS family_data (account_id TEXT PRIMARY KEY, payload TEXT NOT NULL, updated_at INTEGER NOT NULL)', /* PM-206 家委代发班级任务：分享码即班级群内的访问凭证 */ 'CREATE TABLE IF NOT EXISTS class_tasks (code TEXT PRIMARY KEY, account_id TEXT NOT NULL, title TEXT NOT NULL, description TEXT DEFAULT \'\', due_date TEXT NOT NULL, source_name TEXT DEFAULT \'班级家委\', expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL)', 'CREATE TABLE IF NOT EXISTS class_task_claims (code TEXT NOT NULL, account_id TEXT NOT NULL, claimed_at INTEGER NOT NULL, PRIMARY KEY(code, account_id))'
   ];
   
   const indexes = [
@@ -522,7 +523,7 @@ function setExamCode(examId, code) {
   });
 }
 
-function deleteExam(examId, accountId) {
+/** PM-206：新建班级任务（code 为主键；冲突时抛错由路由层重发码） */ function createClassTask(task) { return new Promise((resolve, reject) => { db.run('INSERT INTO class_tasks (code, account_id, title, description, due_date, source_name, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', [task.code, task.accountId, task.title, task.description || '', task.dueDate, task.sourceName || '班级家委', task.expiresAt, task.createdAt], (err) => { if (err) reject(err); else resolve(task); }); }); } /** PM-206：按分享 code 查班级任务（不带账号条件——code 即班级群内的访问凭证） */ function getClassTaskByCode(code) { return new Promise((resolve, reject) => { if (!code) return resolve(null); db.get('SELECT * FROM class_tasks WHERE code = ?', [String(code)], (err, row) => { if (err) reject(err); else resolve(row || null); }); }); } /** PM-206：某账号是否已接过某码 */ function hasClassTaskClaim(code, accountId) { return new Promise((resolve, reject) => { db.get('SELECT 1 AS x FROM class_task_claims WHERE code = ? AND account_id = ?', [String(code), accountId], (err, row) => { if (err) reject(err); else resolve(!!row); }); }); } /** PM-206：记一笔接单（主键冲突时抛错由路由层按 ALREADY_CLAIMED 回） */ function addClassTaskClaim(code, accountId) { return new Promise((resolve, reject) => { db.run('INSERT INTO class_task_claims (code, account_id, claimed_at) VALUES (?, ?, ?)', [String(code), accountId, Date.now()], (err) => (err ? reject(err) : resolve(true))); }); } /** PM-206：某账号当日已建班级任务数（限流用） */ function countClassTasksToday(accountId, startOfDay) { return new Promise((resolve, reject) => { db.get('SELECT COUNT(*) AS n FROM class_tasks WHERE account_id = ? AND created_at >= ?', [accountId, startOfDay], (err, row) => { if (err) reject(err); else resolve(row ? row.n : 0); }); }); } function deleteExam(examId, accountId) {
   return new Promise((resolve, reject) => {
     db.run(
       'DELETE FROM exams WHERE id = ? AND account_id = ?',
@@ -1055,7 +1056,7 @@ module.exports = {
   getUserByOpenId, getUserByPhone, upsertUser, updateUserName,
   saveSmsCode, verifySmsCode,
   getParentRecord, saveParentRecord, upsertParentProfile, isParentRegistered,
-  createExam, listExams, getExam, getExamByCode, setExamCode, deleteExam, countExamsToday, migrateExams,
+  createExam, listExams, getExam, getExamByCode, setExamCode, deleteExam, countExamsToday, migrateExams, createClassTask, getClassTaskByCode, hasClassTaskClaim, addClassTaskClaim, countClassTasksToday,
   updateExamReady, updateExamFailed, resetExamGenerating, countGeneratingExams, failStaleGeneratingExams, updateExamConfig,
   createPoster, listPosters, listLibraryPosters, listLibraryThemes, allPostersForAdmin, getPoster, deletePoster, updatePoster,
   putBlob, getBlob, createFeedback, countFeedbacksSince, listFeedbacks, insertAnalyticsEvents, runSql, getSql, allSql,

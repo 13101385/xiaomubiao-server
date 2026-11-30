@@ -19,6 +19,13 @@ const config = {
     templateCode: process.env.ALIYUN_SMS_TEMPLATE_CODE || ''
   },
   
+  // 阿里云 NLS 语音合成（按需 TTS：只把文字读出来）
+  // AccessKey 复用上方 sms 的 ALIYUN_ACCESS_KEY_ID / ALIYUN_ACCESS_KEY_SECRET 签发 token；
+  // AppKey 只读环境变量 ALIYUN_NLS_APPKEY，无默认值、无硬编码，缺失时端点返回 503
+  nls: {
+    appKey: process.env.ALIYUN_NLS_APPKEY || ''
+  },
+  
   // JWT 密钥
   jwtSecret: process.env.JWT_SECRET || 'xiaomubiao-dev-secret-change-in-production',
   jwtExpiresIn: '7d',
@@ -27,7 +34,7 @@ const config = {
   db: {
     path: process.env.DB_PATH || './data/xiaomubiao.db'
   },
-
+  
   // agnes AI（试卷生成）
   agnes: {
     apiKey: process.env.AGNES_AI_API_KEY || '',

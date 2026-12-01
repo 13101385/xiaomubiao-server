@@ -558,6 +558,27 @@ router.post('/generate-image', async (req, res) => {
 });
 
 /**
+ * PM-37 变体判定服务端镜像：与小程序 utils/poster.js detectPosterVariant 逐字同规则——
+ * 字段优先（归一化后白名单内才信）、无字段／非法字段回落标题后缀；标题先剥尾部
+ * 「（横版）」再看是否以「线稿涂色版」／「留白填字版」后缀结尾，中部词不误判。
+ */
+const POSTER_VARIANTS = ['color', 'lineart', 'blank'];
+function normalizeVariant(v) {
+  const f = typeof v === 'string' ? v.trim().toLowerCase() : '';
+  return POSTER_VARIANTS.indexOf(f) >= 0 ? f : '';
+}
+function detectPosterVariantFromTitle(title) {
+  const raw = String(title || '');
+  const t = raw.replace(/[（(]横版[）)]\s*$/, '').trim();
+  if (/(?:[（(]线稿涂色版[）)]|线稿涂色版)$/.test(t)) return 'lineart';
+  if (/(?:[（(]留白填字版[）)]|留白填字版)$/.test(t)) return 'blank';
+  return 'color';
+}
+function resolvePosterVariant(title, variant) {
+  return normalizeVariant(variant) || detectPosterVariantFromTitle(title);
+}
+
+/**
  * POST /api/poster/save
  * 保存本地模板方案（不调 AI、不限额）
  * body: { accountId, openId?, theme, grade, title?, content, source? }
@@ -565,7 +586,7 @@ router.post('/generate-image', async (req, res) => {
  * 此类记录放行无 grade（落库为空串）；其余路径（本地方案保存）仍须合法年级。
  */
 router.post('/save', async (req, res) => {
-  const { accountId, openId = '', theme, grade, title = '', content, source = '', imageUrl = '' } = req.body || {};
+  const { accountId, openId = '', theme, grade, title = '', content, source = '', imageUrl = '', variant } = req.body || {};
 
   // 参数校验
   if (!accountId) return res.status(400).json({ ok: false, msg: '缺少 accountId' });
@@ -591,6 +612,8 @@ router.post('/save', async (req, res) => {
   // PM-92（INS-137）：成品图保存的图地址在顶层 imageUrl 或 content.imageUrl 里，
   // 旧版两个都没接住、image_url 恒空（列表无封面、详情 404）；这里收口取一处落库
   const savedImageUrl = isImageSave ? String(imageUrl || contentObj.imageUrl || '') : '';
+  // PM-37：variant 顶层字段优先、content.variant 次之，都没有／非法则按标题推导（与前端同规则）
+  const savedVariant = resolvePosterVariant(String(title).trim(), variant !== undefined ? variant : contentObj.variant);
 
   try {
     const record = {
@@ -602,6 +625,7 @@ router.post('/save', async (req, res) => {
       title: String(title).trim() || (String(theme).trim() + '手抄报'),
       source: isImageSave ? 'image' : 'template',
       imageUrl: savedImageUrl,
+      variant: savedVariant,
       config: JSON.stringify({ theme, grade: savedGrade }),
       content: JSON.stringify(contentObj),
       createdAt: Date.now()
@@ -634,6 +658,8 @@ router.post('/create-slot', async (req, res) => {
       grade: GRADES.includes(grade) ? grade : '小学三年级',
       title: String(title).trim() || (String(theme).trim() + '手抄报'),
       source: 'image',
+      // PM-37：槽位记录进成品库，variant 按标题推导（本接口无 variant 入参）
+      variant: detectPosterVariantFromTitle(String(title).trim()),
       config: JSON.stringify({ theme, slot: true }),
       content: JSON.stringify({ slot: true, baseImageUrl: imageUrl }),
       imageUrl: String(imageUrl),
@@ -681,6 +707,7 @@ router.get('/list', async (req, res) => {
       grade: r.grade,
       title: r.title,
       source: r.source,
+      variant: r.variant || '',
       imageUrl: r.imageUrl, composedUrl: r.composedUrl || r.composed_url || "",
       createdAt: r.created_at
     }));
@@ -706,6 +733,7 @@ router.get('/library', async (req, res) => {
       grade: r.grade,
       title: r.title,
       source: r.source,
+      variant: r.variant || '',
       imageUrl: r.imageUrl,
       composedUrl: r.composedUrl || '',
       createdAt: r.created_at
@@ -853,6 +881,7 @@ router.get('/:id', async (req, res) => {
         grade: row.grade,
         title: row.title,
         source: row.source,
+        variant: row.variant || (content && content.variant) || '',
         imageUrl: row.imageUrl,
         composedUrl: row.composedUrl || '',
         createdAt: row.created_at,

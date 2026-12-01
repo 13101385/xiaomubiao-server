@@ -31,7 +31,7 @@ function createTables() {
     'CREATE TABLE IF NOT EXISTS parent_records (account_id TEXT PRIMARY KEY, parent_name TEXT NOT NULL, pin_hash TEXT NOT NULL, has_registered INTEGER DEFAULT 0, avatar_key TEXT DEFAULT \'\', avatar_type TEXT DEFAULT \'\', avatar_updated_at INTEGER DEFAULT 0, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)',
     'CREATE TABLE IF NOT EXISTS sms_codes (phone TEXT NOT NULL, code TEXT NOT NULL, expires_at INTEGER NOT NULL, used INTEGER DEFAULT 0, created_at INTEGER NOT NULL)',
     'CREATE TABLE IF NOT EXISTS exams (id TEXT PRIMARY KEY, account_id TEXT NOT NULL, open_id TEXT DEFAULT \'\', subject TEXT NOT NULL, grade TEXT NOT NULL, title TEXT NOT NULL, config TEXT NOT NULL, content TEXT NOT NULL, status TEXT NOT NULL DEFAULT \'ready\', fail_reason TEXT DEFAULT \'\', created_at INTEGER NOT NULL)',
-    'CREATE TABLE IF NOT EXISTS posters (id TEXT PRIMARY KEY, account_id TEXT NOT NULL, open_id TEXT DEFAULT \'\', theme TEXT NOT NULL, grade TEXT NOT NULL, title TEXT NOT NULL, source TEXT NOT NULL, config TEXT NOT NULL, content TEXT NOT NULL, image_url TEXT DEFAULT \'\', composed_url TEXT DEFAULT \'\', created_at INTEGER NOT NULL)',
+    'CREATE TABLE IF NOT EXISTS posters (id TEXT PRIMARY KEY, account_id TEXT NOT NULL, open_id TEXT DEFAULT \'\', theme TEXT NOT NULL, grade TEXT NOT NULL, title TEXT NOT NULL, source TEXT NOT NULL, config TEXT NOT NULL, content TEXT NOT NULL, image_url TEXT DEFAULT \'\', composed_url TEXT DEFAULT \'\', variant TEXT DEFAULT \'\', created_at INTEGER NOT NULL)',
     'CREATE TABLE IF NOT EXISTS poster_blobs (key TEXT PRIMARY KEY, data TEXT NOT NULL, created_at INTEGER NOT NULL)',
     // 订阅消息提醒：额度表（每账号每模板一行，quota 为微信一次性订阅的剩余可发送条数）
     'CREATE TABLE IF NOT EXISTS reminder_subs (account_id TEXT NOT NULL, template_id TEXT NOT NULL, open_id TEXT DEFAULT \'\', quota INTEGER DEFAULT 0, updated_at INTEGER NOT NULL, PRIMARY KEY(account_id, template_id))',
@@ -61,8 +61,8 @@ function createTables() {
   return new Promise((resolve, reject) => {
     db.serialize(() => {
       let count = 0;
-      // +8：八条幂等加列 ALTER TABLE（posters 两列 + parent_records 头像三列 + exams 状态两列 + exams 分享 code 一列）
-      const total = tables.length + indexes.length + 8;
+      // +9：九条幂等加列 ALTER TABLE（posters 三列 + parent_records 头像三列 + exams 状态两列 + exams 分享 code 一列）
+      const total = tables.length + indexes.length + 9;
       const done = () => {
         count++;
         if (count === total) {
@@ -84,6 +84,12 @@ function createTables() {
       db.run("ALTER TABLE posters ADD COLUMN composed_url TEXT DEFAULT ''", (err) => {
         if (err) {
           console.warn('[DB] posters 加 composed_url 列失败（列可能已存在，忽略）:', err.message);
+        }
+        done();
+      });
+      db.run("ALTER TABLE posters ADD COLUMN variant TEXT DEFAULT ''", (err) => {
+        if (err) {
+          console.warn('[DB] posters 加 variant 列失败（列可能已存在，忽略）:', err.message);
         }
         done();
       });
@@ -140,6 +146,15 @@ function createTables() {
       db.run("UPDATE posters SET image_url = json_extract(content, '$.imageUrl') WHERE source = 'image' AND (image_url IS NULL OR image_url = '') AND json_extract(content, '$.imageUrl') IS NOT NULL AND json_extract(content, '$.imageUrl') != ''", (err) => {
         if (err) console.warn('[DB] 回填 posters.image_url 失败:', err.message);
         else console.log('[DB] 已回填 posters.image_url（PM-92 空壳记录修复）');
+      });
+      // 一次性回填（PM-37）：posters.variant 从 title 按与前端 detectPosterVariant
+      // 完全一致的规则推导（一行一判，只写空值行）。CASE 按行求值：先剥掉尾部
+      // 「（横版）」再看是否以变体后缀结尾；标题中部偶然出现变体词（如
+      // 「线稿涂色版赏析」）判成品。幂等：只动 variant 为空的记录。
+      // 校验：本 SQL 已用 python sqlite3 在 18 条标题矩阵上与前端 JS 实现逐条比对，全一致。
+      db.run("UPDATE posters SET variant = CASE WHEN substr(s.t, -5) = '线稿涂色版' OR (substr(s.t, -7, 1) IN ('（', '(') AND substr(s.t, -6, 5) = '线稿涂色版' AND substr(s.t, -1, 1) IN ('）', ')')) THEN 'lineart' WHEN substr(s.t, -5) = '留白填字版' OR (substr(s.t, -7, 1) IN ('（', '(') AND substr(s.t, -6, 5) = '留白填字版' AND substr(s.t, -1, 1) IN ('）', ')')) THEN 'blank' ELSE 'color' END FROM (SELECT id, rtrim(CASE WHEN substr(rtrim(title), -4, 1) IN ('（', '(') AND substr(rtrim(title), -3, 2) = '横版' AND substr(rtrim(title), -1, 1) IN ('）', ')') THEN substr(rtrim(title), 1, length(rtrim(title)) - 4) ELSE rtrim(title) END) AS t FROM posters) AS s WHERE posters.id = s.id AND (posters.variant IS NULL OR posters.variant = '')", (err) => {
+        if (err) console.warn('[DB] 回填 posters.variant 失败:', err.message);
+        else console.log('[DB] 已回填 posters.variant（PM-37 存量标题推导）');
       });
     });
   });

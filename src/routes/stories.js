@@ -42,7 +42,9 @@ router.get('/', (req, res) => {
       minutes: Number(s.minutes) || 0,
       intro: typeof s.intro === 'string' ? s.intro : '',
       audioUrl: typeof s.audioUrl === 'string' ? s.audioUrl : '',
-      paragraphs: Array.isArray(s.paragraphs) ? s.paragraphs : []
+      paragraphs: Array.isArray(s.paragraphs) ? s.paragraphs : [],
+      moral: typeof s.moral === 'string' ? s.moral : '',
+      discuss: Array.isArray(s.discuss) ? s.discuss : []
     }));
   if (!stories.length) {
     return res.status(503).json({ ok: false, code: 'STORIES_DATA_MISSING', msg: '故事目录暂不可用' });

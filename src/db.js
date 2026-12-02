@@ -569,8 +569,8 @@ function countExamsToday(accountId, startOfDay) {
 function createPoster(poster) {
   return new Promise((resolve, reject) => {
     db.run(
-      'INSERT INTO posters (id, account_id, open_id, theme, grade, title, source, config, content, image_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      [poster.id, poster.accountId, poster.openId || '', poster.theme, poster.grade, poster.title, poster.source, poster.config, poster.content, poster.imageUrl || '', poster.createdAt],
+      'INSERT INTO posters (id, account_id, open_id, theme, grade, title, source, config, content, image_url, variant, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [poster.id, poster.accountId, poster.openId || '', poster.theme, poster.grade, poster.title, poster.source, poster.config, poster.content, poster.imageUrl || '', poster.variant || '', poster.createdAt],
       (err) => {
         if (err) reject(err);
         else resolve(poster);
@@ -582,7 +582,7 @@ function createPoster(poster) {
 function listPosters(accountId) {
   return new Promise((resolve, reject) => {
     db.all(
-      'SELECT id, account_id, theme, grade, title, source, image_url, composed_url, created_at FROM posters WHERE account_id = ? ORDER BY created_at DESC LIMIT 300',
+      'SELECT id, account_id, theme, grade, title, source, image_url, composed_url, variant, created_at FROM posters WHERE account_id = ? ORDER BY created_at DESC LIMIT 300',
       [accountId],
       (err, rows) => {
         if (err) reject(err);
@@ -602,7 +602,7 @@ function listLibraryPosters(theme, limit) {
   return new Promise((resolve, reject) => {
     const n = Math.max(1, Math.min(parseInt(limit, 10) || 12, 50));
     db.all(
-      "SELECT id, theme, grade, title, source, image_url, composed_url, created_at FROM posters WHERE theme = ? AND source = 'image' AND image_url != '' AND account_id = ? ORDER BY (composed_url != '') DESC, created_at DESC LIMIT " + n,
+      "SELECT id, theme, grade, title, source, image_url, composed_url, variant, created_at FROM posters WHERE theme = ? AND source = 'image' AND image_url != '' AND account_id = ? ORDER BY (composed_url != '') DESC, created_at DESC LIMIT " + n,
       [theme, process.env.OFFICIAL_ACCOUNT_ID || 'acc_16yue1j'],
       (err, rows) => {
         if (err) reject(err);
@@ -620,11 +620,11 @@ function listLibraryPosters(theme, limit) {
 function listLibraryThemes() {
   return new Promise((resolve, reject) => {
     db.all(
-      "SELECT theme, COUNT(*) AS cnt FROM posters WHERE source = 'image' AND image_url != '' AND account_id = ? GROUP BY theme",
+      "SELECT theme, COUNT(*) AS cnt, SUM(CASE WHEN variant = 'lineart' THEN 1 ELSE 0 END) AS n_lineart, SUM(CASE WHEN variant = 'blank' THEN 1 ELSE 0 END) AS n_blank, SUM(CASE WHEN variant = 'color' THEN 1 ELSE 0 END) AS n_color FROM posters WHERE source = 'image' AND image_url != '' AND account_id = ? GROUP BY theme",
       [process.env.OFFICIAL_ACCOUNT_ID || 'acc_16yue1j'],
       (err, rows) => {
         if (err) reject(err);
-        else resolve((rows || []).map(r => ({ theme: r.theme, count: r.cnt })));
+        else resolve((rows || []).map(r => ({ theme: r.theme, count: r.cnt, variants: { color: r.n_color || 0, lineart: r.n_lineart || 0, blank: r.n_blank || 0 } })));
       }
     );
   });
@@ -634,13 +634,13 @@ function listLibraryThemes() {
 function allPostersForAdmin() {
   return new Promise((resolve, reject) => {
     db.all(
-      "SELECT id, theme, title, source, image_url, composed_url, account_id FROM posters ORDER BY created_at DESC",
+      "SELECT id, theme, title, source, image_url, composed_url, variant, account_id FROM posters ORDER BY created_at DESC",
       (err, rows) => {
         if (err) reject(err);
         else resolve((rows || []).map(r => ({
           id: r.id, theme: r.theme, title: r.title, source: r.source,
           imageUrl: r.image_url || '', composedUrl: r.composed_url || '',
-          accountId: r.account_id || ''
+          accountId: r.account_id || '', variant: r.variant || ''
         })));
       }
     );

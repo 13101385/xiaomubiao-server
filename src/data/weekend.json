@@ -1,6 +1,6 @@
 {
- "dataVersion": "202612030032",
- "generatedAt": "2026-12-03T00:32:45.460Z",
+ "dataVersion": "202612031134",
+ "generatedAt": "2026-12-03T03:34:00.000Z",
  "cities": [
   {
    "key": "beijing",
@@ -127,7 +127,8 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "恐龙化石和动物标本一网打尽，预约名额抢手，提前三天定闹钟。",
-     "verifiedDate": "2026-11-30"
+     "verifiedDate": "2026-11-30",
+     "booking": { "advanceDays": 3, "releaseTime": "11:00", "closedDay": "周一" }
     },
     {
      "id": "planetarium",
@@ -157,7 +158,8 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "「古代中国」基本陈列就是一部立体历史课，顺路逛天安门广场。",
-     "verifiedDate": "2026-11-30"
+     "verifiedDate": "2026-11-30",
+     "booking": { "advanceDays": 7, "releaseTime": "17:00", "closedDay": "周一" }
     },
     {
      "id": "capital-museum",
@@ -292,7 +294,8 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "鸟巢脚下的双奥故事，免预约说走就走，顺便打卡鸟巢水立方。",
-     "verifiedDate": "2026-11-30"
+     "verifiedDate": "2026-11-30",
+     "booking": { "noBooking": true, "closedDay": "周一" }
     },
     {
      "id": "nlc-kids",
@@ -307,7 +310,8 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "绘本和童书随便读的宝藏地，雨天带孩子来泡一下午最划算。",
-     "verifiedDate": "2026-11-30"
+     "verifiedDate": "2026-11-30",
+     "booking": { "advanceDays": 3, "closedDay": "周一" }
     },
     {
      "id": "capital-library",
@@ -322,7 +326,8 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "少儿阅览区大又亮，开到晚上七点半，放学后也能来读会儿书。",
-     "verifiedDate": "2026-11-30"
+     "verifiedDate": "2026-11-30",
+     "booking": { "noBooking": true, "closedDay": "周一" }
     },
     {
      "id": "laoniu",
@@ -337,7 +342,8 @@
      "duration": "单场约 2.5 小时",
      "rainyOk": true,
      "tip": "专为低龄娃设计的探索馆，玩水、建构、角色扮演全是动手项目。",
-     "verifiedDate": "2026-11-30"
+     "verifiedDate": "2026-11-30",
+     "booking": { "advanceDays": 7, "releaseTime": "零点", "closedDay": "周一" }
     },
     {
      "id": "beijing-zoo",

@@ -861,15 +861,31 @@ ${GRADES.includes(grade) ? gradeTextRule(grade) + '\n' : ''}用户的需求描�
   }
 });
 
+/* 官方图库账号（与 db.js / admin.js 同口径，可用 env OFFICIAL_ACCOUNT_ID 覆盖） */
+const OFFICIAL_ACCOUNT_ID = process.env.OFFICIAL_ACCOUNT_ID || 'acc_16yue1j';
+
+/**
+ * 只读详情取行（详情 / cover / pdf 共用）：先按请求方账号查，查不到再放行官方图库。
+ * 官方图库在模板页本就对所有人公开（/library、/themes、/composed 均为公共读），
+ * 详情侧此前误用归属校验，导致普通用户从分享/直达打开官方模板详情恒 404「手抄报不存在」。
+ * 非官方账号的作品仍只归本人可见（两次都查不到才 404）；写接口不走此函数，归属校验不变。
+ */
+async function getPosterForRead(id, accountId) {
+  if (accountId && accountId !== OFFICIAL_ACCOUNT_ID) {
+    const own = await db.getPoster(id, accountId);
+    if (own) return own;
+  }
+  return db.getPoster(id, OFFICIAL_ACCOUNT_ID);
+}
+
 /**
  * GET /api/poster/:id?accountId=xxx
- * 手抄报详情
+ * 手抄报详情（官方图库公共可读：accountId 可缺省）
  */
 router.get('/:id', async (req, res) => {
   const { accountId } = req.query;
-  if (!accountId) return res.status(400).json({ ok: false, msg: '缺少 accountId' });
   try {
-    const row = await db.getPoster(req.params.id, accountId);
+    const row = await getPosterForRead(req.params.id, accountId);
     if (!row) return res.status(404).json({ ok: false, msg: '手抄报不存在' });
     let content = {};
     try { content = JSON.parse(row.content); } catch (e) {}
@@ -917,9 +933,8 @@ router.delete('/:id', async (req, res) => {
  */
 router.get('/:id/cover', async (req, res) => {
   const { accountId } = req.query;
-  if (!accountId) return res.status(400).json({ ok: false, msg: '缺少 accountId' });
   try {
-    const row = await db.getPoster(req.params.id, accountId);
+    const row = await getPosterForRead(req.params.id, accountId);
     if (!row) return res.status(404).json({ ok: false, msg: '图片不存在' });
     // 正式交付是合成成品图：有 composed 就直接发库内成品（详情保存相册走本接口）
     const composedBuf = await loadComposedBuffer(row);
@@ -1312,10 +1327,9 @@ function drawReferencePage(doc, ctx) {
 
 router.get('/:id/pdf', async (req, res) => {
   const { accountId } = req.query;
-  if (!accountId) return res.status(400).json({ ok: false, msg: '缺少 accountId' });
 
   try {
-    const row = await db.getPoster(req.params.id, accountId);
+    const row = await getPosterForRead(req.params.id, accountId);
     if (!row) return res.status(404).json({ ok: false, msg: '手抄报不存在' });
 
     const title = row.title || '手抄报';

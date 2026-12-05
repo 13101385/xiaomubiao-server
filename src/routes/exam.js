@@ -764,10 +764,17 @@ router.get('/:id/pdf', async (req, res) => {
     // 元信息
     doc.fontSize(12).text(`${content.subject} · ${content.grade} · ${content.durationMin || 60}分钟`, { align: 'center', bottom: 50 });
     doc.moveDown();
+    // PM-359②：页眉四栏（姓名／班级／日期／得分），打印后手填
+    doc.fontSize(12).text('姓名＿＿＿  班级＿＿＿  日期＿＿＿  得分＿＿＿', { align: 'center' });
+    doc.moveDown();
+
+        // PM-359①：带答案导出时答案另起一页附末尾（PM-233 错题专项卷答案另页同口径）；
+    // 学生卷默认不带答案（showAnswer 默认 '0'），孩子端强制不带由前端不传 showAnswer=1 保证
+    const answerEntries = [];
 
     // 题目内容
     for (const section of (content.sections || [])) {
-      doc.fontSize(16).text(section.name, { underline: true });
+      doc.fontSize(16).text(section.name, { underline: true })
       doc.moveDown(0.5);
       
       if (section.instructions) {
@@ -790,11 +797,32 @@ router.get('/:id/pdf', async (req, res) => {
           doc.moveDown(0.5);
         }
 
-        // 答案
-        if (showAnswer === '1' && q.answer) {
-          doc.fontSize(10).text(`参考答案：${String(q.answer).slice(0, 100)}`, { color: '#38A169' });
+        // PM-359②：填空／问答（简答）题后留作答横线——先统一两行，问答行数再议
+        if (section.type === 'fill' || section.type === 'shortAnswer') {
+          doc.fontSize(12).text('＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿');
+          doc.fontSize(12).text('＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿');
           doc.moveDown(0.5);
         }
+
+        // PM-359①：答案不再跟在每道题后 inline，showAnswer=1 时统一收进末尾答案页
+        if (showAnswer === '1' && q.answer) {
+          answerEntries.push({ n: i + 1, section: section.name || '', answer: String(q.answer).slice(0, 100) });
+        }
+      }
+    }
+    // PM-359①：答案页（仅带答案导出、且确有答案时另起一页；不带答案导出无此页）
+    if (showAnswer === '1' && answerEntries.length > 0) {
+      doc.addPage();
+      doc.fontSize(18).text('参考答案', { align: 'center' });
+      doc.moveDown();
+      let curSection = null;
+      for (const a of answerEntries) {
+        if (a.section !== curSection) {
+          curSection = a.section;
+          if (curSection) { doc.fontSize(14).text(curSection); doc.moveDown(0.5); }
+        }
+        doc.fontSize(11).text(`${a.n}. ${a.answer}`);
+        doc.moveDown(0.3);
       }
     }
 

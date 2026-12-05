@@ -54,13 +54,69 @@ thing4: thing('记得提前准备，按时开始哦')
 }
 
 /** 未完成提醒 payload：第一条未完成任务名 + 总数 + 当日 21:30 到期 */
-function buildDueData(firstTaskName, count, date) {
-return {
-thing1: thing(firstTaskName || '今日任务'),
-time2: timeVal(date + ' 21:30'),
-phrase3: { value: '未完成' },
-thing5: thing('还有 ' + count + ' 项未完成，睡前一起收尾')
-};
+function buildDueData(firstTaskName, count, date, streak) {
+  // PM-335③：断签提醒句——当日未打卡且连续天数 ≥3 天时，汇总末尾（thing5 温馨提示）
+  // 改拼「今天再打卡 1 件，连续 X 天就保住了」，不单独发一条、不新增打扰；
+  // thing 限 20 字，整句替换才能保住原文（两位数 X 去空格防截断丢字）；其余日子仍拼原汇总句
+  const sentence = buildStreakSaveSentence(streak);
+  return {
+    thing1: thing(firstTaskName || '今日任务'),
+    time2: timeVal(date + ' 21:30'),
+    phrase3: { value: '未完成' },
+    thing5: thing(sentence || ('还有 ' + count + ' 项未完成，睡前一起收尾'))
+  };
+}
+
+/**
+ * PM-335③：断签提醒句（纯函数）。
+ * 连续 <3 天返回 ''（不拼）；X 为两位数时去空格，防 thing 20 字截断丢掉末字「了」。
+ * 单数字 X 时原文恰为 20 字：'今天再打卡 1 件，连续 5 天就保住了'。
+ */
+function buildStreakSaveSentence(streak) {
+  const n = Math.floor(streak) || 0;
+  if (n < 3) return '';
+  if (n >= 10) return '今天再打卡1件，连续' + n + '天就保住了';
+  return '今天再打卡 1 件，连续 ' + n + ' 天就保住了';
+}
+
+/** 'YYYY-MM-DD' 加减天（UTC 口径，与前端 utils/time.addDays 同值） */
+function addDaysStr(dateStr, n) {
+  const p = String(dateStr || '').split('-');
+  const d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])));
+  d.setUTCDate(d.getUTCDate() + (n || 0));
+  const m = d.getUTCMonth() + 1, day = d.getUTCDate();
+  return d.getUTCFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+}
+
+/**
+ * PM-335③：按快照任务算连续天数（纯函数）。
+ * 与前端 engine.streakDays 同口径：今天未全完成就从昨天算；全完成日＋1；无任务空日／
+ * 冻结日／已守护日跳过不计、不断连；一路回溯上限 366 天。
+ * @param {Array} tasks 快照 gp:tasks（{ childId, date, status }）
+ * @param {string} childId 孩子 id
+ * @param {string} today 当日 'YYYY-MM-DD'
+ * @param {Array} frozenDates 冻结日 ['YYYY-MM-DD']（可空）
+ * @param {Array} guardedDates 已守护日 ['YYYY-MM-DD']（可空）
+ */
+function calcStreakDays(tasks, childId, today, frozenDates, guardedDates) {
+  const list = (tasks || []).filter(t => t && t.childId === childId);
+  const dayTasks = d => list.filter(t => t.date === d);
+  const dayAllDone = d => {
+    const ts = dayTasks(d);
+    return ts.length > 0 && ts.every(t => t.status === 'done');
+  };
+  const frozen = new Set(frozenDates || []);
+  const guarded = new Set(guardedDates || []);
+  let streak = 0;
+  let d = today;
+  if (!dayAllDone(d)) d = addDaysStr(d, -1); // 今天还没完成就从昨天算
+  for (let guard = 0; guard < 366; guard++) {
+    if (dayAllDone(d)) { streak++; d = addDaysStr(d, -1); continue; }
+    if (frozen.has(d) || guarded.has(d)) { d = addDaysStr(d, -1); continue; }
+    if (!dayTasks(d).length) { d = addDaysStr(d, -1); continue; } // 无任务空日跳过，不算漏练
+    break;
+  }
+  return streak;
 }
 
 /**
@@ -91,4 +147,4 @@ thing4: thing('明早 7:30 你会收到亲子读物')
 };
 }
 
-module.exports = { TEMPLATES, TEMPLATE_IDS, kindOfTemplate, buildStartData, buildDueData, buildDailyData, buildTestData};
+module.exports = { TEMPLATES, TEMPLATE_IDS, kindOfTemplate, buildStartData, buildDueData, buildDailyData, buildTestData, buildStreakSaveSentence, calcStreakDays };

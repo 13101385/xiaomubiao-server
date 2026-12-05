@@ -13,7 +13,7 @@
 const db = require('./db');
 const wxapi = require('./wxapi');
 const wxStats = require('./wx-stats');
-const { TEMPLATES, buildStartData, buildDueData, buildDailyData } = require('./reminder-config');
+const { TEMPLATES, buildStartData, buildDueData, buildDailyData, calcStreakDays } = require('./reminder-config');
 
 const TICK_MS = 5 * 60 * 1000;
 const DUE_START_MIN = 20 * 60 + 30; // 20:30
@@ -118,15 +118,48 @@ async function scanDueReminders(now) {
     const sub = await db.getReminderSub(g.account_id, TEMPLATES.due);
     if (!sub || !sub.open_id || sub.quota <= 0) continue;
     if (await inQuietHours197(g.account_id, now.minutes)) continue; // PM-197：免打扰时段内跳过
+    // PM-335③：断签提醒句——本汇总只发给当日有未完成任务的账号（当日未全打卡已隐含），
+    // 连续 ≥3 天时汇总末尾拼一句断签提醒，不单独发一条、不新增打扰；算不出时不拼（fail-closed）
+    let streak = 0;
+    try { streak = await dueStreakForAccount(g.account_id, g.first_child, now.date); } catch (e) { streak = 0; }
     const ok = await sendAndSettle(
       g.account_id, TEMPLATES.due, sub.open_id,
-      buildDueData(g.first_name, g.n, now.date)
+      buildDueData(g.first_name, g.n, now.date, streak)
     );
     if (ok) {
       await db.addSentLog(g.account_id, 'due', now.date);
       console.log('[REMINDER] 未完成提醒已发送:', g.account_id, '未完成', g.n, '项');
     }
   }
+}
+
+/**
+ * PM-335③：为 20:30 未完成汇总算断签句所需的连续天数（首条未完成任务所属孩子）。
+ * 数据源：家庭云端快照 family_data.payload（gp:children／gp:tasks／gp:settings 全量任务史；
+ * reminder_tasks 只留昨今两天、算不出 ≥3 天；与前端 engine.streakDays 同口径，
+ * 空日跳过、冻结日／已守护日跳过；每周 N 次任务的 PM-338 周口径未复刻）。
+ * Fail-closed：快照缺失／非当日同步／孩子名对不上，一律返回 0（不拼断签句、不误报）。
+ * 快照须为当日同步：savedAt 的上海日期须等于今天，否则任务状态可能滞后。
+ */
+async function dueStreakForAccount(accountId, childName, today) {
+  const row = await db.getFamilyData(accountId);
+  if (!row || !row.payload) return 0;
+  let payload;
+  try { payload = typeof row.payload === 'string' ? JSON.parse(row.payload) : row.payload; } catch (e) { return 0; }
+  const data = (payload && payload.data) || {};
+  const saved = payload.savedAt ? new Date(payload.savedAt) : null;
+  if (!saved || isNaN(saved.getTime())) return 0;
+  const savedSh = new Date(saved.getTime() + 8 * 3600 * 1000);
+  const savedDate = savedSh.getUTCFullYear() + '-' + pad(savedSh.getUTCMonth() + 1) + '-' + pad(savedSh.getUTCDate());
+  if (savedDate !== today) return 0;
+  const children = data['gp:children'] || [];
+  const child = (children || []).find(c => c && c.name === childName);
+  if (!child) return 0;
+  const tasks = data['gp:tasks'] || [];
+  const settings = data['gp:settings'] || {};
+  const frozen = Object.keys(((settings.streakFreezes || {})[child.id]) || {});
+  const guarded = Object.keys((((settings.streakGuard || {})[child.id] || {}).guarded) || {});
+  return calcStreakDays(tasks, child.id, today, frozen, guarded);
 }
 
 async function scanDailyPush(now) {
@@ -198,4 +231,4 @@ function startReminderScheduler() {
   console.log('[REMINDER] 调度已启动（每 5 分钟，Asia/Shanghai）');
 }
 
-module.exports = { startReminderScheduler, _tick: tick, _shanghaiNow: shanghaiNow, _scanDailyPush: scanDailyPush };
+module.exports = { startReminderScheduler, _tick: tick, _shanghaiNow: shanghaiNow, _scanDailyPush: scanDailyPush, _dueStreakForAccount: dueStreakForAccount };

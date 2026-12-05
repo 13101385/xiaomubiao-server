@@ -774,7 +774,7 @@ router.get('/:id/pdf', async (req, res) => {
 
     // 题目内容
     for (const section of (content.sections || [])) {
-      doc.fontSize(16).text(section.name, { underline: true })
+      doc.fontSize(16).text(section.name, { underline: true });
       doc.moveDown(0.5);
       
       if (section.instructions) {

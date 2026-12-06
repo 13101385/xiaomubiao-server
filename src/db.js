@@ -61,8 +61,8 @@ function createTables() {
   return new Promise((resolve, reject) => {
     db.serialize(() => {
       let count = 0;
-      // +11：十一条幂等加列 ALTER TABLE（posters 三列 + parent_records 头像三列 + exams 状态两列 + exams 分享 code 一列 + reminder_tasks 两列）
-      const total = tables.length + indexes.length + 11;
+      // +13：十三条幂等加列 ALTER TABLE（posters 三列 + parent_records 头像三列 + exams 状态两列 + exams 分享 code 一列 + reminder_tasks 四列）
+      const total = tables.length + indexes.length + 13;
       const done = () => {
         count++;
         if (count === total) {
@@ -93,7 +93,7 @@ function createTables() {
         }
         done();
       });
-      db.run("ALTER TABLE reminder_tasks ADD COLUMN lead_minutes INTEGER DEFAULT 10", (err) => { if (err) console.warn('[DB] reminder_tasks.lead_minutes 迁移失败（可忽略）:', err.message); done(); }); db.run("ALTER TABLE reminder_tasks ADD COLUMN end_remind INTEGER DEFAULT 0", (err) => { if (err) console.warn('[DB] reminder_tasks.end_remind 迁移失败（可忽略）:', err.message); done(); }); // 幂等加列：parent_records 头像字段（老库兼容，列已存在时忽略报错）
+      db.run("ALTER TABLE reminder_tasks ADD COLUMN lead_minutes INTEGER DEFAULT 10", (err) => { if (err) console.warn('[DB] reminder_tasks.lead_minutes 迁移失败（可忽略）:', err.message); done(); }); db.run("ALTER TABLE reminder_tasks ADD COLUMN end_remind INTEGER DEFAULT 0", (err) => { if (err) console.warn('[DB] reminder_tasks.end_remind 迁移失败（可忽略）:', err.message); done(); }); db.run("ALTER TABLE reminder_tasks ADD COLUMN reminded_pre_end INTEGER DEFAULT 0", (err) => { if (err) console.warn('[DB] reminder_tasks.reminded_pre_end 迁移失败（可忽略）:', err.message); done(); }); db.run("ALTER TABLE reminder_tasks ADD COLUMN reminded_end INTEGER DEFAULT 0", (err) => { if (err) console.warn('[DB] reminder_tasks.reminded_end 迁移失败（可忽略）:', err.message); done(); }); // 幂等加列：parent_records 头像字段（老库兼容，列已存在时忽略报错）
       db.run("ALTER TABLE parent_records ADD COLUMN avatar_key TEXT DEFAULT ''", (err) => {
         if (err) {
           console.warn('[DB] parent_records 加 avatar_key 列失败（列可能已存在，忽略）:', err.message);
@@ -372,7 +372,7 @@ function isParentRegistered(accountId) {
 function createExam(exam) {
   return new Promise((resolve, reject) => {
     db.run(
-      'INSERT INTO exams (id, account_id, open_id, subject, grade, title, config, content, status, fail_reason, code, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO exams (id, account_id, open_id, subject, grade, title, config, content, status, fail_reason, code, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       [exam.id, exam.accountId, exam.openId || '', exam.subject, exam.grade, exam.title, exam.config, exam.content, exam.status || 'ready', exam.failReason || '', exam.code || '', exam.createdAt],
       (err) => {
         if (err) reject(err);
@@ -569,7 +569,7 @@ function countExamsToday(accountId, startOfDay) {
 function createPoster(poster) {
   return new Promise((resolve, reject) => {
     db.run(
-      'INSERT INTO posters (id, account_id, open_id, theme, grade, title, source, config, content, image_url, variant, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO posters (id, account_id, open_id, theme, grade, title, source, config, content, image_url, variant, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       [poster.id, poster.accountId, poster.openId || '', poster.theme, poster.grade, poster.title, poster.source, poster.config, poster.content, poster.imageUrl || '', poster.variant || '', poster.createdAt],
       (err) => {
         if (err) reject(err);
@@ -864,25 +864,25 @@ function replaceReminderDayTasks(accountId, date, tasks) {
   const now = Date.now();
   return new Promise((resolve, reject) => {
     db.all(
-      'SELECT task_key, reminded_start FROM reminder_tasks WHERE account_id = ? AND date = ?',
+      'SELECT task_key, reminded_start, reminded_pre_end, reminded_end FROM reminder_tasks WHERE account_id = ? AND date = ?',
       [accountId, date],
       (err, rows) => {
         if (err) return reject(err);
         const reminded = {};
-        (rows || []).forEach(r => { if (r.reminded_start) reminded[r.task_key] = 1; });
+        const remindedPreEnd = {}; const remindedEnd = {}; (rows || []).forEach(r => { if (r.reminded_start) reminded[r.task_key] = 1; if (r.reminded_pre_end) remindedPreEnd[r.task_key] = 1; if (r.reminded_end) remindedEnd[r.task_key] = 1; });
         db.serialize(() => {
           db.run('DELETE FROM reminder_tasks WHERE account_id = ? AND date = ?', [accountId, date]);
           const stmt = db.prepare(
             `INSERT INTO reminder_tasks
-               (account_id, task_key, child_name, task_name, date, start_time, end_time, status, reminded_start, lead_minutes, end_remind, updated_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+               (account_id, task_key, child_name, task_name, date, start_time, end_time, status, reminded_start, reminded_pre_end, reminded_end, lead_minutes, end_remind, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
           );
           (tasks || []).forEach(t => {
             stmt.run([
               accountId, String(t.taskKey || ''), String(t.childName || '').slice(0, 50),
               String(t.taskName || '').slice(0, 100), date,
               String(t.startTime || ''), String(t.endTime || ''), String(t.status || ''),
-              reminded[String(t.taskKey || '')] ? 1 : 0, Number(t.leadMinutes) || 10, t.endRemind ? 1 : 0, now
+              reminded[String(t.taskKey || '')] ? 1 : 0, remindedPreEnd[String(t.taskKey || '')] ? 1 : 0, remindedEnd[String(t.taskKey || '')] ? 1 : 0, Number(t.leadMinutes) || 10, t.endRemind ? 1 : 0, now
             ]);
           });
           stmt.finalize((e) => (e ? reject(e) : resolve(true)));
@@ -893,7 +893,7 @@ function replaceReminderDayTasks(accountId, date, tasks) {
 }
 
 /** 开始提醒候选：某日未开始（todo）且未提醒过的任务 */
-function listStartCandidates(date) {
+function markTaskPreEndReminded(id) { return new Promise((resolve, reject) => { db.run('UPDATE reminder_tasks SET reminded_pre_end = 1, updated_at = ? WHERE id = ?', [Date.now(), id], (err) => (err ? reject(err) : resolve(true))); }); } function markTaskEndReminded(id) { return new Promise((resolve, reject) => { db.run('UPDATE reminder_tasks SET reminded_end = 1, updated_at = ? WHERE id = ?', [Date.now(), id], (err) => (err ? reject(err) : resolve(true))); }); } function listPreEndCandidates(date) { return new Promise((resolve, reject) => { db.all("SELECT * FROM reminder_tasks WHERE date = ? AND end_time != '' AND end_remind = 1 AND reminded_pre_end = 0 AND status IN ('todo','doing') ORDER BY end_time ASC", [date], (err, rows) => (err ? reject(err) : resolve(rows || []))); }); } function listEndCandidates(date) { return new Promise((resolve, reject) => { db.all("SELECT * FROM reminder_tasks WHERE date = ? AND status = 'doing' AND reminded_end = 0 AND end_time != '' ORDER BY end_time ASC", [date], (err, rows) => (err ? reject(err) : resolve(rows || []))); }); } function listStartCandidates(date) {
   return new Promise((resolve, reject) => {
     db.all(
       "SELECT * FROM reminder_tasks WHERE date = ? AND status = 'todo' AND reminded_start = 0 AND start_time != '' ORDER BY start_time ASC",
@@ -1081,7 +1081,7 @@ module.exports = {
   countPostersToday, countImagesToday,
   addReminderQuota, touchReminderOpenid, getReminderSub, listReminderSubs,
   decReminderQuota, setReminderQuota,
-  replaceReminderDayTasks, listStartCandidates, markTaskReminded, listUnfinishedByAccount,
+  replaceReminderDayTasks, listStartCandidates, listPreEndCandidates, listEndCandidates, markTaskReminded, markTaskPreEndReminded, markTaskEndReminded, listUnfinishedByAccount,
   replaceReminderDailyHook, listDailyPushTargets, upsertReminderPrefs, getReminderPrefs,
   hasSentLog, addSentLog, cleanupReminderData
 };

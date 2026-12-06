@@ -53,7 +53,7 @@ thing4: thing('记得提前准备，按时开始哦')
 };
 }
 
-/** 未完成提醒 payload：第一条未完成任务名 + 总数 + 当日 21:30 到期 */
+function buildPreEndData(childName, taskName, date, endTime) { return { thing1: thing('「' + (taskName || '新任务') + '」快到时间了'), time3: timeVal(date + ' ' + endTime), thing4: thing('快结束了，记得收尾提交哦') }; } /** 未完成提醒 payload：第一条未完成任务名 + 总数 + 当日 21:30 到期 */
 function buildDueData(firstTaskName, count, date, streak) {
   // PM-335③：断签提醒句——当日未打卡且连续天数 ≥3 天时，汇总末尾（thing5 温馨提示）
   // 改拼「今天再打卡 1 件，连续 X 天就保住了」，不单独发一条、不新增打扰；
@@ -72,7 +72,7 @@ function buildDueData(firstTaskName, count, date, streak) {
  * 连续 <3 天返回 ''（不拼）；X 为两位数时去空格，防 thing 20 字截断丢掉末字「了」。
  * 单数字 X 时原文恰为 20 字：'今天再打卡 1 件，连续 5 天就保住了'。
  */
-function buildStreakSaveSentence(streak) {
+function buildEndData(taskName, date, endTime) { return { thing1: thing(taskName || '今日任务'), time2: timeVal(date + ' ' + endTime), phrase3: { value: '进行中' }, thing5: thing('时间到了，记得提交完成情况') }; } function buildStreakSaveSentence(streak) {
   const n = Math.floor(streak) || 0;
   if (n < 3) return '';
   if (n >= 10) return '今天再打卡1件，连续' + n + '天就保住了';
@@ -147,4 +147,4 @@ thing4: thing('明早 7:30 你会收到亲子读物')
 };
 }
 
-module.exports = { TEMPLATES, TEMPLATE_IDS, kindOfTemplate, buildStartData, buildDueData, buildDailyData, buildTestData, buildStreakSaveSentence, calcStreakDays };
+module.exports = { TEMPLATES, TEMPLATE_IDS, kindOfTemplate, buildStartData, buildDueData, buildPreEndData, buildEndData, buildDailyData, buildTestData, buildStreakSaveSentence, calcStreakDays };

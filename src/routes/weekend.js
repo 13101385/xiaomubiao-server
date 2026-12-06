@@ -65,7 +65,10 @@ router.get('/all', (req, res) => {
       name: c.name || '',
       verifiedDate: c.verifiedDate || '',
       places: Array.isArray(c.places) ? c.places : [],
-      events: (Array.isArray(c.events) ? c.events : []).filter((ev) => isEventActive(ev, t))
+      events: (Array.isArray(c.events) ? c.events : []).filter((ev) => isEventActive(ev, t)),
+      coldWeekend: !!c.coldWeekend,
+      rainyWeekend: !!c.rainyWeekend,
+      weekendWeather: (c.weekendWeather && c.weekendWeather.sat && c.weekendWeather.sun) ? c.weekendWeather : null
     };
   });
   res.set('Cache-Control', 'public, max-age=1800');

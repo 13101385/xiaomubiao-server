@@ -62,7 +62,7 @@ router.post('/subscribe', async (req, res) => {
 
 router.post('/sync', async (req, res) => {
   const { accountId, code, days } = req.body || {};
-  const dailyPush = !!(req.body || {}).dailyPush;
+  const dailyPush = !!(req.body || {}).dailyPush; const dailyTime = ['07:00','07:30','08:00'].indexOf(String((req.body || {}).dailyTime || '')) >= 0 ? String((req.body || {}).dailyTime) : '07:30'; const quietStart = String((req.body || {}).quietStart || ''); const quietEnd = String((req.body || {}).quietEnd || '');
   if (!accountId) return res.status(400).json({ ok: false, msg: '缺少 accountId' });
   if (!Array.isArray(days) || days.length === 0 || days.length > 7) {
     return res.status(400).json({ ok: false, msg: '缺少同步数据' });

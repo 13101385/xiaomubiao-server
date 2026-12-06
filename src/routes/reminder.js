@@ -100,7 +100,7 @@ router.post('/sync', async (req, res) => {
         }, dailyPush);
       }
     }
-    res.json({ ok: true });
+    if (('quietStart' in (req.body || {})) || ('quietEnd' in (req.body || {}))) { await db.upsertReminderPrefs(accountId, { dailyTime, quietStart, quietEnd }); } else { const pref = await db.getReminderPrefs(accountId); await db.upsertReminderPrefs(accountId, { dailyTime, quietStart: pref ? (pref.quiet_start || '') : '', quietEnd: pref ? (pref.quiet_end || '') : '' }); } res.json({ ok: true });
   } catch (err) {
     console.error('[REMINDER] sync error:', err.message);
     res.status(500).json({ ok: false, msg: '同步失败，请稍后再试' });

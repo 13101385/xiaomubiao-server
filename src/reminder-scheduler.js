@@ -70,7 +70,7 @@ async function inQuietHours197(accountId, nowMin) {
  * - errcode 43101：用户未订阅/拒收，与本地额度不一致 → 本地额度归零对齐，返回 false
  * - 其它错误：不扣额度不标记，下一轮重试，返回 false
  */
-async function sendAndSettle(accountId, templateId, openid, data, page) {
+async function inQuietHours(accountId, nowMin) { try { const pref = await db.getReminderPrefs(accountId); if (pref && (pref.quiet_start || pref.quiet_end)) { const qs = minOf(pref.quiet_start), qe = minOf(pref.quiet_end); if (qs === qe) return false; if (qs < qe) return nowMin >= qs && nowMin < qe; return nowMin >= qs || nowMin < qe; } } catch (e) {} return inQuietHours197(accountId, nowMin); } async function quietEndMinutes(accountId) { try { const pref = await db.getReminderPrefs(accountId); const qe = pref && pref.quiet_end ? minOf(pref.quiet_end) : NaN; if (Number.isFinite(qe) && pref.quiet_start && minOf(pref.quiet_start) !== qe) return qe; } catch (e) {} return null; } async function sendAndSettle(accountId, templateId, openid, data, page) {
   let resp;
   try {
     resp = await wxapi.sendSubscribeMessage({ openid, templateId, data, page });
@@ -98,7 +98,7 @@ async function scanStartReminders(now) {
     if (delta <= 0 || delta > 10) continue;
     const sub = await db.getReminderSub(t.account_id, TEMPLATES.start);
     if (!sub || !sub.open_id || sub.quota <= 0) continue;
-    if (await inQuietHours197(t.account_id, now.minutes)) continue; // PM-197：免打扰时段内跳过
+    if (await inQuietHours(t.account_id, now.minutes)) continue; // PM-197：免打扰时段内跳过
     const ok = await sendAndSettle(
       t.account_id, TEMPLATES.start, sub.open_id,
       buildStartData(t.child_name, t.task_name, t.date, t.start_time)
@@ -111,13 +111,13 @@ async function scanStartReminders(now) {
 }
 
 async function scanDueReminders(now) {
-  if (now.minutes < DUE_START_MIN || now.minutes > DUE_END_MIN) return;
+  // PM-414：免打扰时段结束后在 quiet_end +15 分钟内补发；非免打扰时段仍限 20:30-21:30（按账号判断，见下文）。
   const groups = await db.listUnfinishedByAccount(now.date);
   for (const g of groups) {
     if (await db.hasSentLog(g.account_id, 'due', now.date)) continue;
     const sub = await db.getReminderSub(g.account_id, TEMPLATES.due);
     if (!sub || !sub.open_id || sub.quota <= 0) continue;
-    if (await inQuietHours197(g.account_id, now.minutes)) continue; // PM-197：免打扰时段内跳过
+    const quiet = await inQuietHours(g.account_id, now.minutes); if (quiet) { const qe = await quietEndMinutes(g.account_id); if (qe === null) continue; if (now.minutes < qe || now.minutes > qe + 15) continue; } else if (now.minutes < DUE_START_MIN || now.minutes > DUE_END_MIN) continue; // PM-414：免打扰时段结束后 15 分钟内补发
     // PM-335③：断签提醒句——本汇总只发给当日有未完成任务的账号（当日未全打卡已隐含），
     // 连续 ≥3 天时汇总末尾拼一句断签提醒，不单独发一条、不新增打扰；算不出时不拼（fail-closed）
     let streak = 0;
@@ -141,7 +141,7 @@ async function scanDueReminders(now) {
  * Fail-closed：快照缺失／非当日同步／孩子名对不上，一律返回 0（不拼断签句、不误报）。
  * 快照须为当日同步：savedAt 的上海日期须等于今天，否则任务状态可能滞后。
  */
-async function dueStreakForAccount(accountId, childName, today) {
+async function scanDueRemindersDeferred(now) { if (now.minutes > 720) return; const yesterday = addDays(now.date, -1); const groups = await db.listUnfinishedByAccount(yesterday); for (const g of groups) { if (await db.hasSentLog(g.account_id, 'due', yesterday)) continue; const sub = await db.getReminderSub(g.account_id, TEMPLATES.due); if (!sub || !sub.open_id || sub.quota <= 0) continue; const qe = await quietEndMinutes(g.account_id); if (qe === null) continue; if (now.minutes < qe || now.minutes > qe + 15) continue; let streak = 0; try { streak = await dueStreakForAccount(g.account_id, g.first_child, yesterday); } catch (e) { streak = 0; } const ok = await sendAndSettle(g.account_id, TEMPLATES.due, sub.open_id, buildDueData(g.first_name, g.n, yesterday, streak), 'pages/tasks/tasks?from=remind'); if (ok) { await db.addSentLog(g.account_id, 'due', yesterday); console.log('[REMINDER] 未完成提醒已发送（免打扰后补发）:', g.account_id, '未完成', g.n, '项'); } } } async function dueStreakForAccount(accountId, childName, today) {
   const row = await db.getFamilyData(accountId);
   if (!row || !row.payload) return 0;
   let payload;
@@ -174,7 +174,7 @@ async function scanDailyPush(now) {
   let sent = 0, alreadySent = 0, noSub = 0, noQuota = 0;
   for (const h of targets) {
     if (await db.hasSentLog(h.account_id, 'daily', now.date)) { alreadySent++; continue; }
-    if (await inQuietHours197(h.account_id, now.minutes)) continue; // PM-197：免打扰时段内跳过
+    if (await inQuietHours(h.account_id, now.minutes)) continue; // PM-197：免打扰时段内跳过
     // 每日精选复用开始提醒模板：查同一模板的 openid 与共用额度池
     const sub = await db.getReminderSub(h.account_id, TEMPLATES.start);
     if (!sub || !sub.open_id) {
@@ -210,7 +210,7 @@ async function tick() {
     const now = shanghaiNow();
     await scanDailyPush(now);
     await scanStartReminders(now);
-    await scanDueReminders(now);
+    await scanDueReminders(now); await scanDueRemindersDeferred(now);
     await db.cleanupReminderData(addDays(now.date, -1), addDays(now.date, -7));
     // 微信官方数据每日同步：08:30 后首个 tick 触发（内部日粒度去重、失败 30 分钟后重试），
     // 只记同步状态、绝不阻塞或影响提醒主流程

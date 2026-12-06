@@ -88,7 +88,7 @@ router.post('/sync', async (req, res) => {
           taskName: String(t.taskName || ''),
           startTime: TIME_RE.test(String(t.startTime || '')) ? String(t.startTime) : '',
           endTime: TIME_RE.test(String(t.endTime || '')) ? String(t.endTime) : '',
-          status: String(t.status || '')
+          status: String(t.status || ''), leadMinutes: [5,10,30].indexOf(Number(t.leadMinutes)) >= 0 ? Number(t.leadMinutes) : 10, endRemind: !!t.endRemind
         }));
       await db.replaceReminderDayTasks(accountId, String(day.date), clean);
       // 今日卡钩子（每日精选早间推送引用）：字段做长度/枚举校验后按日覆盖保存

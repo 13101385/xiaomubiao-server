@@ -95,7 +95,7 @@ async function scanStartReminders(now) {
   const candidates = await db.listStartCandidates(now.date);
   for (const t of candidates) {
     const delta = minOf(t.start_time) - now.minutes;
-    if (delta <= 0 || delta > 10) continue;
+    const lead = [5,10,30].indexOf(Number(t.lead_minutes)) >= 0 ? Number(t.lead_minutes) : 10; if (delta <= 0 || delta > lead) continue;
     const sub = await db.getReminderSub(t.account_id, TEMPLATES.start);
     if (!sub || !sub.open_id || sub.quota <= 0) continue;
     if (await inQuietHours(t.account_id, now.minutes)) continue; // PM-197：免打扰时段内跳过
@@ -163,7 +163,7 @@ async function scanDueRemindersDeferred(now) { if (now.minutes > 720) return; co
 }
 
 async function scanDailyPush(now) {
-  if (now.minutes < DAILY_START_MIN || now.minutes > DAILY_END_MIN) return;
+  // PM-411：每日精选按账号 daily_time ±15 分钟窗口推送（见循环内判断）。
   const targets = await db.listDailyPushTargets(now.date);
   // 黑盒修复（2026-11-19）：目标为 0 / 无订阅 / 额度为 0 时此前直接 continue、无任何日志，
   // 漏发完全隐形；此处逐项留痕，成功日志保持不变
@@ -173,7 +173,7 @@ async function scanDailyPush(now) {
   }
   let sent = 0, alreadySent = 0, noSub = 0, noQuota = 0;
   for (const h of targets) {
-    if (await db.hasSentLog(h.account_id, 'daily', now.date)) { alreadySent++; continue; }
+    const pref = await db.getReminderPrefs(h.account_id); const dailyMin = pref && pref.daily_time ? minOf(pref.daily_time) : DAILY_START_MIN; if (now.minutes < dailyMin - 15 || now.minutes > dailyMin + 15) continue; if (await db.hasSentLog(h.account_id, 'daily', now.date)) { alreadySent++; continue; }
     if (await inQuietHours(h.account_id, now.minutes)) continue; // PM-197：免打扰时段内跳过
     // 每日精选复用开始提醒模板：查同一模板的 openid 与共用额度池
     const sub = await db.getReminderSub(h.account_id, TEMPLATES.start);

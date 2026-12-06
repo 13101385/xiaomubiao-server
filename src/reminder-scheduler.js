@@ -13,7 +13,7 @@
 const db = require('./db');
 const wxapi = require('./wxapi');
 const wxStats = require('./wx-stats');
-const { TEMPLATES, buildStartData, buildDueData, buildDailyData, calcStreakDays } = require('./reminder-config');
+const { TEMPLATES, buildStartData, buildDueData, buildPreEndData, buildEndData, buildDailyData, calcStreakDays } = require('./reminder-config');
 
 const TICK_MS = 5 * 60 * 1000;
 const DUE_START_MIN = 20 * 60 + 30; // 20:30
@@ -110,7 +110,7 @@ async function scanStartReminders(now) {
   }
 }
 
-async function scanDueReminders(now) {
+async function scanPreEndReminders(now) { const candidates = await db.listPreEndCandidates(now.date); const starts = await db.listStartCandidates(now.date); for (const t of candidates) { const delta = minOf(t.end_time) - now.minutes; if (delta <= 0 || delta > 10) continue; const sub = await db.getReminderSub(t.account_id, TEMPLATES.start); if (!sub || !sub.open_id || sub.quota <= 0) continue; if (await inQuietHours(t.account_id, now.minutes)) continue; if (sub.quota <= 1 && starts.some(s => s.account_id === t.account_id && minOf(s.start_time) - now.minutes > 0 && minOf(s.start_time) - now.minutes <= 30)) continue; const ok = await sendAndSettle(t.account_id, TEMPLATES.start, sub.open_id, buildPreEndData(t.child_name, t.task_name, t.date, t.end_time), 'pages/task-detail/task-detail?id=' + encodeURIComponent(t.task_key) + '&from=remind'); if (ok) { await db.markTaskPreEndReminded(t.id); console.log('[REMINDER] 结束前提醒已发送:', t.account_id, t.task_name, t.end_time); } } } async function scanEndReminders(now) { const candidates = await db.listEndCandidates(now.date); const starts = await db.listStartCandidates(now.date); for (const t of candidates) { const over = now.minutes - minOf(t.end_time); if (over < 0 || over > 15) continue; if (t.status !== 'doing') continue; const sub = await db.getReminderSub(t.account_id, TEMPLATES.due); if (!sub || !sub.open_id || sub.quota <= 0) continue; if (await inQuietHours(t.account_id, now.minutes)) continue; if (sub.quota <= 1 && starts.some(s => s.account_id === t.account_id && minOf(s.start_time) - now.minutes > 0 && minOf(s.start_time) - now.minutes <= 30)) continue; const ok = await sendAndSettle(t.account_id, TEMPLATES.due, sub.open_id, buildEndData(t.task_name, t.date, t.end_time), 'pages/task-detail/task-detail?id=' + encodeURIComponent(t.task_key) + '&from=remind'); if (ok) { await db.markTaskEndReminded(t.id); console.log('[REMINDER] 结束提醒已发送:', t.account_id, t.task_name, t.end_time); } } } async function scanDueReminders(now) {
   // PM-414：免打扰时段结束后在 quiet_end +15 分钟内补发；非免打扰时段仍限 20:30-21:30（按账号判断，见下文）。
   const groups = await db.listUnfinishedByAccount(now.date);
   for (const g of groups) {
@@ -209,7 +209,7 @@ async function tick() {
   try {
     const now = shanghaiNow();
     await scanDailyPush(now);
-    await scanStartReminders(now);
+    await scanStartReminders(now); await scanPreEndReminders(now); await scanEndReminders(now);
     await scanDueReminders(now); await scanDueRemindersDeferred(now);
     await db.cleanupReminderData(addDays(now.date, -1), addDays(now.date, -7));
     // 微信官方数据每日同步：08:30 后首个 tick 触发（内部日粒度去重、失败 30 分钟后重试），

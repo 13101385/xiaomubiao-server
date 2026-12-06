@@ -572,6 +572,28 @@ router.get('/list', async (req, res) => {
 });
 
 /**
+ * GET /api/exam/quota?accountId=xxx
+ * 今日剩余额度（PM-379②）：返回 { todayCount, remaining, limit }，limit＝DAILY_LIMIT（20）。
+ * 计数口径与 POST /api/exam/generate 入口完全一致（db.countExamsToday，generating/failed
+ * 同样计入——它们同样消耗了上游调用）；只读，不落库、不扣额度、不改限额逻辑。
+ * 注意：本路由须放在 GET /:id 之前定义，否则 'quota' 会被 :id 捕获成试卷 id。
+ */
+router.get('/quota', async (req, res) => {
+  const { accountId } = req.query;
+  if (!accountId) return res.status(400).json({ ok: false, msg: '缺少 accountId' });
+  try {
+    const startOfDay = new Date();
+    startOfDay.setHours(0, 0, 0, 0);
+    const todayCount = await db.countExamsToday(accountId, startOfDay.getTime());
+    const remaining = Math.max(0, DAILY_LIMIT - todayCount);
+    res.json({ ok: true, data: { todayCount, remaining, limit: DAILY_LIMIT } });
+  } catch (err) {
+    console.error('[EXAM] quota error:', err.message);
+    res.status(500).json({ ok: false, msg: '获取剩余额度失败' });
+  }
+});
+
+/**
  * GET /api/exam/:id?accountId=xxx
  * 试卷详情（含答案）
  */

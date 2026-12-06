@@ -101,7 +101,7 @@ async function scanStartReminders(now) {
     if (await inQuietHours(t.account_id, now.minutes)) continue; // PM-197：免打扰时段内跳过
     const ok = await sendAndSettle(
       t.account_id, TEMPLATES.start, sub.open_id,
-      buildStartData(t.child_name, t.task_name, t.date, t.start_time)
+      buildStartData(t.child_name, t.task_name, t.date, t.start_time), 'pages/task-detail/task-detail?id=' + encodeURIComponent(t.task_key) + '&from=remind'
     );
     if (ok) {
       await db.markTaskReminded(t.id);
@@ -124,7 +124,7 @@ async function scanPreEndReminders(now) { const candidates = await db.listPreEnd
     try { streak = await dueStreakForAccount(g.account_id, g.first_child, now.date); } catch (e) { streak = 0; }
     const ok = await sendAndSettle(
       g.account_id, TEMPLATES.due, sub.open_id,
-      buildDueData(g.first_name, g.n, now.date, streak)
+      buildDueData(g.first_name, g.n, now.date, streak), 'pages/tasks/tasks?from=remind'
     );
     if (ok) {
       await db.addSentLog(g.account_id, 'due', now.date);

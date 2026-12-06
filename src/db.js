@@ -40,7 +40,7 @@ function createTables() {
     // 订阅消息提醒：发送流水（防重复：如未完成提醒每账号每天最多一条）
     'CREATE TABLE IF NOT EXISTS reminder_sent_log (account_id TEXT NOT NULL, kind TEXT NOT NULL, day TEXT NOT NULL, sent_at INTEGER NOT NULL, PRIMARY KEY(account_id, kind, day))',
     // 订阅消息提醒：每日精选的今日卡钩子镜像 + 开关（按账号+日期一行，早间推送引用）
-    'CREATE TABLE IF NOT EXISTS reminder_daily_hooks (account_id TEXT NOT NULL, date TEXT NOT NULL, topic_q TEXT DEFAULT \'\', science_title TEXT DEFAULT \'\', band TEXT DEFAULT \'\', daily_push INTEGER DEFAULT 0, updated_at INTEGER NOT NULL, PRIMARY KEY(account_id, date))', 'CREATE TABLE IF NOT EXISTS feedbacks (id INTEGER PRIMARY KEY AUTOINCREMENT, account_id TEXT DEFAULT \'\', category TEXT DEFAULT \'\', content TEXT NOT NULL, contact TEXT DEFAULT \'\', app_version TEXT DEFAULT \'\', created_at INTEGER NOT NULL)',
+    'CREATE TABLE IF NOT EXISTS reminder_daily_hooks (account_id TEXT NOT NULL, date TEXT NOT NULL, topic_q TEXT DEFAULT \'\', science_title TEXT DEFAULT \'\', band TEXT DEFAULT \'\', daily_push INTEGER DEFAULT 0, updated_at INTEGER NOT NULL, PRIMARY KEY(account_id, date))', 'CREATE TABLE IF NOT EXISTS reminder_prefs (account_id TEXT PRIMARY KEY, daily_time TEXT DEFAULT \'07:30\', quiet_start TEXT DEFAULT \'\', quiet_end TEXT DEFAULT \'\', updated_at INTEGER NOT NULL)', 'CREATE TABLE IF NOT EXISTS feedbacks (id INTEGER PRIMARY KEY AUTOINCREMENT, account_id TEXT DEFAULT \'\', category TEXT DEFAULT \'\', content TEXT NOT NULL, contact TEXT DEFAULT \'\', app_version TEXT DEFAULT \'\', created_at INTEGER NOT NULL)',
     // 用户行为埋点：小程序 utils/track 攒批上报（POST /api/analytics/events），只存枚举/计数型元数据，props 为 JSON 文本
     'CREATE TABLE IF NOT EXISTS analytics_events (id INTEGER PRIMARY KEY AUTOINCREMENT, account_id TEXT DEFAULT \'\', child_id TEXT DEFAULT \'\', session_id TEXT DEFAULT \'\', event TEXT NOT NULL, props TEXT DEFAULT \'{}\', client_ts INTEGER DEFAULT 0, server_ts INTEGER NOT NULL, app_version TEXT DEFAULT \'\')',
     // 家庭核心数据云端快照（1.5.69 信任修复）：孩子/任务/积分等本地数据的云端备份，一账号一行，payload 为前端全量快照 JSON
@@ -989,7 +989,8 @@ function replaceReminderDailyHook(accountId, date, hook, dailyPush) {
   });
 }
 
-/** 某日开启了每日精选且同步了话题钩子的账号（早间推送目标） */
+
+function upsertReminderPrefs(accountId, prefs) { const p = prefs || {}; const dailyTime = ['07:00','07:30','08:00'].indexOf(p.dailyTime) >= 0 ? p.dailyTime : '07:30'; const TIME_RE = /^\d{1,2}:\d{2}$/; const qs = TIME_RE.test(String(p.quietStart || '')) ? String(p.quietStart) : ''; const qe = TIME_RE.test(String(p.quietEnd || '')) ? String(p.quietEnd) : ''; return new Promise((resolve, reject) => { db.run(`INSERT INTO reminder_prefs (account_id, daily_time, quiet_start, quiet_end, updated_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(account_id) DO UPDATE SET daily_time = excluded.daily_time, quiet_start = excluded.quiet_start, quiet_end = excluded.quiet_end, updated_at = excluded.updated_at`, [accountId, dailyTime, qs, qe, Date.now()], (err) => (err ? reject(err) : resolve(true))); }); } function getReminderPrefs(accountId) { return new Promise((resolve, reject) => { db.get('SELECT * FROM reminder_prefs WHERE account_id = ?', [accountId], (err, row) => { if (err) reject(err); else resolve(row || null); }); }); } /** 某日开启了每日精选且同步了话题钩子的账号（早间推送目标） */
 function listDailyPushTargets(date) {
   return new Promise((resolve, reject) => {
     db.all(
@@ -1081,6 +1082,6 @@ module.exports = {
   addReminderQuota, touchReminderOpenid, getReminderSub, listReminderSubs,
   decReminderQuota, setReminderQuota,
   replaceReminderDayTasks, listStartCandidates, markTaskReminded, listUnfinishedByAccount,
-  replaceReminderDailyHook, listDailyPushTargets,
+  replaceReminderDailyHook, listDailyPushTargets, upsertReminderPrefs, getReminderPrefs,
   hasSentLog, addSentLog, cleanupReminderData
 };

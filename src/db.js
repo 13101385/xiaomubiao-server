@@ -61,8 +61,8 @@ function createTables() {
   return new Promise((resolve, reject) => {
     db.serialize(() => {
       let count = 0;
-      // +9：九条幂等加列 ALTER TABLE（posters 三列 + parent_records 头像三列 + exams 状态两列 + exams 分享 code 一列）
-      const total = tables.length + indexes.length + 9;
+      // +11：十一条幂等加列 ALTER TABLE（posters 三列 + parent_records 头像三列 + exams 状态两列 + exams 分享 code 一列 + reminder_tasks 两列）
+      const total = tables.length + indexes.length + 11;
       const done = () => {
         count++;
         if (count === total) {
@@ -93,7 +93,7 @@ function createTables() {
         }
         done();
       });
-      // 幂等加列：parent_records 头像字段（老库兼容，列已存在时忽略报错）
+      db.run("ALTER TABLE reminder_tasks ADD COLUMN lead_minutes INTEGER DEFAULT 10", (err) => { if (err) console.warn('[DB] reminder_tasks.lead_minutes 迁移失败（可忽略）:', err.message); done(); }); db.run("ALTER TABLE reminder_tasks ADD COLUMN end_remind INTEGER DEFAULT 0", (err) => { if (err) console.warn('[DB] reminder_tasks.end_remind 迁移失败（可忽略）:', err.message); done(); }); // 幂等加列：parent_records 头像字段（老库兼容，列已存在时忽略报错）
       db.run("ALTER TABLE parent_records ADD COLUMN avatar_key TEXT DEFAULT ''", (err) => {
         if (err) {
           console.warn('[DB] parent_records 加 avatar_key 列失败（列可能已存在，忽略）:', err.message);
@@ -874,15 +874,15 @@ function replaceReminderDayTasks(accountId, date, tasks) {
           db.run('DELETE FROM reminder_tasks WHERE account_id = ? AND date = ?', [accountId, date]);
           const stmt = db.prepare(
             `INSERT INTO reminder_tasks
-               (account_id, task_key, child_name, task_name, date, start_time, end_time, status, reminded_start, updated_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+               (account_id, task_key, child_name, task_name, date, start_time, end_time, status, reminded_start, lead_minutes, end_remind, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
           );
           (tasks || []).forEach(t => {
             stmt.run([
               accountId, String(t.taskKey || ''), String(t.childName || '').slice(0, 50),
               String(t.taskName || '').slice(0, 100), date,
               String(t.startTime || ''), String(t.endTime || ''), String(t.status || ''),
-              reminded[String(t.taskKey || '')] ? 1 : 0, now
+              reminded[String(t.taskKey || '')] ? 1 : 0, Number(t.leadMinutes) || 10, t.endRemind ? 1 : 0, now
             ]);
           });
           stmt.finalize((e) => (e ? reject(e) : resolve(true)));

@@ -932,7 +932,8 @@ function listUnfinishedByAccount(date) {
               (SELECT child_name FROM reminder_tasks t3
                 WHERE t3.account_id = t.account_id AND t3.date = t.date
                   AND t3.status IN ('todo', 'doing')
-                ORDER BY t3.start_time ASC LIMIT 1) AS first_child
+                ORDER BY t3.start_time ASC LIMIT 1) AS first_child,
+                (SELECT COUNT(*) FROM reminder_tasks t4 WHERE t4.account_id = t.account_id AND t4.date = t.date  AND t4.status = 'pending') AS p
        FROM reminder_tasks t
        WHERE date = ? AND status IN ('todo', 'doing')
        GROUP BY account_id`,

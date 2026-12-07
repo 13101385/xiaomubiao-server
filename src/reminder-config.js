@@ -54,16 +54,20 @@ thing4: thing('记得提前准备，按时开始哦')
 }
 
 function buildPreEndData(childName, taskName, date, endTime) { return { thing1: thing('「' + (taskName || '新任务') + '」快到时间了'), time3: timeVal(date + ' ' + endTime), thing4: thing('快结束了，记得收尾提交哦') }; } /** 未完成提醒 payload：第一条未完成任务名 + 总数 + 当日 21:30 到期 */
-function buildDueData(firstTaskName, count, date, streak) {
+function buildDueData(firstTaskName, count, date, streak, pendingCount) {
   // PM-335③：断签提醒句——当日未打卡且连续天数 ≥3 天时，汇总末尾（thing5 温馨提示）
   // 改拼「今天再打卡 1 件，连续 X 天就保住了」，不单独发一条、不新增打扰；
   // thing 限 20 字，整句替换才能保住原文（两位数 X 去空格防截断丢字）；其余日子仍拼原汇总句
   const sentence = buildStreakSaveSentence(streak);
+  const pending = Math.floor(pendingCount) || 0;
+  const pendingSentence = pending > 0
+    ? (count + ' 项未完成，' + pending + ' 项等你批，睡前收尾')
+    : '';
   return {
     thing1: thing(firstTaskName || '今日任务'),
     time2: timeVal(date + ' 21:30'),
     phrase3: { value: '未完成' },
-    thing5: thing(sentence || ('还有 ' + count + ' 项未完成，睡前一起收尾'))
+    thing5: thing(pendingSentence || sentence || ('还有 ' + count + ' 项未完成，睡前一起收尾'))
   };
 }
 

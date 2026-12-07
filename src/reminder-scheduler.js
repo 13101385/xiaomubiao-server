@@ -124,7 +124,7 @@ async function scanPreEndReminders(now) { const candidates = await db.listPreEnd
     try { streak = await dueStreakForAccount(g.account_id, g.first_child, now.date); } catch (e) { streak = 0; }
     const ok = await sendAndSettle(
       g.account_id, TEMPLATES.due, sub.open_id,
-      buildDueData(g.first_name, g.n, now.date, streak), 'pages/tasks/tasks?from=remind'
+      buildDueData(g.first_name, g.n, now.date, streak, g.p), 'pages/tasks/tasks?from=remind'
     );
     if (ok) {
       await db.addSentLog(g.account_id, 'due', now.date);
@@ -141,7 +141,7 @@ async function scanPreEndReminders(now) { const candidates = await db.listPreEnd
  * Fail-closed：快照缺失／非当日同步／孩子名对不上，一律返回 0（不拼断签句、不误报）。
  * 快照须为当日同步：savedAt 的上海日期须等于今天，否则任务状态可能滞后。
  */
-async function scanDueRemindersDeferred(now) { if (now.minutes > 720) return; const yesterday = addDays(now.date, -1); const groups = await db.listUnfinishedByAccount(yesterday); for (const g of groups) { if (await db.hasSentLog(g.account_id, 'due', yesterday)) continue; const sub = await db.getReminderSub(g.account_id, TEMPLATES.due); if (!sub || !sub.open_id || sub.quota <= 0) continue; const qe = await quietEndMinutes(g.account_id); if (qe === null) continue; if (now.minutes < qe || now.minutes > qe + 15) continue; let streak = 0; try { streak = await dueStreakForAccount(g.account_id, g.first_child, yesterday); } catch (e) { streak = 0; } const ok = await sendAndSettle(g.account_id, TEMPLATES.due, sub.open_id, buildDueData(g.first_name, g.n, yesterday, streak), 'pages/tasks/tasks?from=remind'); if (ok) { await db.addSentLog(g.account_id, 'due', yesterday); console.log('[REMINDER] 未完成提醒已发送（免打扰后补发）:', g.account_id, '未完成', g.n, '项'); } } } async function dueStreakForAccount(accountId, childName, today) {
+async function scanDueRemindersDeferred(now) { if (now.minutes > 720) return; const yesterday = addDays(now.date, -1); const groups = await db.listUnfinishedByAccount(yesterday); for (const g of groups) { if (await db.hasSentLog(g.account_id, 'due', yesterday)) continue; const sub = await db.getReminderSub(g.account_id, TEMPLATES.due); if (!sub || !sub.open_id || sub.quota <= 0) continue; const qe = await quietEndMinutes(g.account_id); if (qe === null) continue; if (now.minutes < qe || now.minutes > qe + 15) continue; let streak = 0; try { streak = await dueStreakForAccount(g.account_id, g.first_child, yesterday); } catch (e) { streak = 0; } const ok = await sendAndSettle(g.account_id, TEMPLATES.due, sub.open_id, buildDueData(g.first_name, g.n, yesterday, streak, g.p), 'pages/tasks/tasks?from=remind'); if (ok) { await db.addSentLog(g.account_id, 'due', yesterday); console.log('[REMINDER] 未完成提醒已发送（免打扰后补发）:', g.account_id, '未完成', g.n, '项'); } } } async function dueStreakForAccount(accountId, childName, today) {
   const row = await db.getFamilyData(accountId);
   if (!row || !row.payload) return 0;
   let payload;

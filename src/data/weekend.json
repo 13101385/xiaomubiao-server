@@ -1,6 +1,6 @@
 {
- "dataVersion": "202612090024",
- "generatedAt": "2026-12-09T00:24:56.446Z",
+ "dataVersion": "202612100031",
+ "generatedAt": "2026-12-10T00:31:26.003Z",
  "cities": [
   {
    "key": "beijing",
@@ -574,18 +574,6 @@
      "age": "5–12 岁",
      "tip": "免费公益展：两条大河的动物植物标本，讲清家门口的生态。",
      "verifiedDate": "2026-12-05"
-    },
-    {
-     "id": "ev-liulihe-capital",
-     "name": "「太保墉燕」房山琉璃河遗址专题展",
-     "venue": "首都博物馆",
-     "placeId": "capital-museum",
-     "startDate": "2026-08-28",
-     "endDate": "2026-11-28",
-     "periodText": "2026.8.28 – 11.28",
-     "age": "7–12 岁",
-     "tip": "北京城三千年源头的新考古发现，11月底就撤展，别错过。",
-     "verifiedDate": "2026-11-28"
     },
     {
      "id": "ev-puxinyu-gong",
@@ -1221,18 +1209,6 @@
      "age": "7–12 岁",
      "tip": "近3000件墨西哥、秘鲁文物，全价148元、亲子票200元（1大1小）；每月1日12点在上博官方小程序开放下个月门票。",
      "verifiedDate": "2026-12-08"
-    },
-    {
-     "id": "ev-sh-chrysanthemum",
-     "name": "2026上海菊花展（共青森林公园主会场）",
-     "venue": "共青森林公园",
-     "placeId": "sh-gongqing",
-     "startDate": "2026-10-24",
-     "endDate": "2026-11-29",
-     "periodText": "2026.10.24 – 11.29",
-     "age": "3–12 岁",
-     "tip": "2026 上海菊花展已于 11 月 29 日结束。",
-     "verifiedDate": "2026-11-28"
     },
     {
      "id": "ev-sh-sunyatsen",
@@ -2897,19 +2873,7 @@
      "periodText": "2026.10.1 – 2027.2.21",
      "age": "5–12 岁",
      "tip": "中奥建交55周年文化交流项目，中国巡展收官站：35位大师60件花卉真迹，含克里姆特《雨后》；收费特展，全价69元、学生34.5元，以官方当日售票为准。",
-     "verifiedDate": "2026-11-25"
-    },
-    {
-     "id": "ev-cd-shanheweilu",
-     "name": "「山河为路——纪念中国工农红军长征胜利90周年专题展」",
-     "venue": "成都自然博物馆（一楼临展厅）",
-     "placeId": "cd-natural-museum",
-     "startDate": "2026-10-21",
-     "endDate": "2027-02-28",
-     "periodText": "2026.10.21 – 2027.2.28",
-     "age": "8–12 岁",
-     "tip": "国内自然博物馆首个「红色+自然」专题展：125件/套革命文物与地质岩石、高原动植物标本，地质沙盘、气候体感等沉浸展项，循金沙江、大渡河、夹金山、若尔盖草地讲长征；随自然馆门票参观。",
-     "verifiedDate": "2026-11-25"
+     "verifiedDate": "2026-12-10"
     }
    ]
   },
@@ -2930,7 +2894,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "良渚玉琮、万工轿、富春山居图等镇馆之宝都在这里；新馆大到一天逛不完，带娃先锁定一两个展厅。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-zhejiang-museum-gushan",
@@ -2945,7 +2909,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "藏在西湖孤山脚下的老馆，园林味十足，紧挨西泠印社和白堤；精华文物多在之江馆，这边胜在氛围，部分展厅维护情况以馆方当日公告为准。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-natural-museum",
@@ -2960,7 +2924,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "恐龙化石和野生动物标本是孩子的最爱；和省科技馆同在西湖文化广场，体力够可以一天连逛两馆。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-science-museum",
@@ -2975,7 +2939,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "动手展项多，还有低龄儿童专区，是杭州遛娃的雨天王牌；注意它周一周二都闭馆，别按普通博物馆的节奏跑空。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-arts-crafts",
@@ -2990,7 +2954,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "一个馆群连逛工艺美术、刀剪剑、扇、伞四馆，常有非遗手作体验；逛完顺路走拱宸桥、桥西老街。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-silk-museum",
@@ -3005,7 +2969,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "有专门的儿童馆和织造坊，娃能看老织机、认识蚕宝宝；馆里大草坪和白鹅也别错过，眼下还有郭培华服特展可顺带看。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-tea-museum",
@@ -3014,13 +2978,13 @@
      "emoji": "🍵",
      "area": "西湖区",
      "address": "西湖区龙井路88号",
-     "openHours": "9:00–16:30，周一闭馆（以馆方当日公告为准）",
+     "openHours": "9:00–16:30，周二闭馆（节假日除外），以馆方当日公告为准",
      "ticket": "免费",
      "age": "5–12 岁",
      "duration": "2–3 小时",
      "rainyOk": false,
      "tip": "展馆就藏在龙井茶园里，看展、走茶山、认茶树一条线；适合和满觉陇、龙井村排成半天的慢行程。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-library",
@@ -3035,7 +2999,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "一层儿童借阅区绘本多、座位足，雨天泡半天没问题；市民中心一带开阔，逛完可在钱江新城江边散步。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-children-library",
@@ -3050,7 +3014,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "专门给孩子的图书馆：低幼区有绘本和玩具，周末常有亲子活动和市集；离西湖边不远，借完书顺路去湖边走走。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-liangzhu-museum",
@@ -3065,7 +3029,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "五千年良渚玉器讲得清楚又好看，建筑本身也值得看；离市区较远，建议和良渚古城遗址公园凑成一整天。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-kuahuqiao",
@@ -3080,7 +3044,7 @@
      "duration": "1–2 小时",
      "rainyOk": true,
      "tip": "镇馆之宝是 8000 年前的独木舟——「中华第一舟」；馆小精悍，和湘湖、长乔极地海洋公园同片区，顺路连玩最划算。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-deshou-palace",
@@ -3095,7 +3059,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "杭州最难约的馆之一，周末号源常秒空：提前几天在公众号蹲号、约上午场人更少；红墙超出片，数字投影讲南宋宫殿很对孩子胃口。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-wetland-museum",
@@ -3110,7 +3074,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "先在这里看湿地生态大缸和标本，再进西溪实地对照着找鸟、认植物，孩子的观察会细很多。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-water-museum",
@@ -3125,7 +3089,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "玻璃宝塔可以登顶俯瞰钱塘江，大禹治水、都江堰的故事讲得直观；在钱塘江南岸，可和钱江世纪公园排一条线。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-zoo",
@@ -3140,7 +3104,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "20 元看大熊猫、长颈鹿和大象，性价比之王；隔壁就是少儿公园，两园连玩一整天，早到动物更活跃。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-safari",
@@ -3155,7 +3119,7 @@
      "duration": "一整天",
      "rainyOk": false,
      "tip": "免费小火车和自驾走同一条车行区路线，别多花约 200 元/辆的自驾费；开园就冲，上午动物最活跃，地铁 6 号线野生动物园东站有免费接驳车。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-polar-ocean",
@@ -3170,7 +3134,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "白鲸、企鹅、北极熊加海洋剧场，进门先记好演出时间表再逛展区；和跨湖桥博物馆、湘湖在同一片，能凑成一天。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-children-park",
@@ -3185,7 +3149,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "杭州娃的集体记忆：项目按项付费、单价便宜不浪费，桂花季满园飘香；紧挨动物园，体力好的家庭两园连刷。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-youth-palace",
@@ -3200,7 +3164,7 @@
      "duration": "2–3 小时",
      "rainyOk": false,
      "tip": "西湖边最亲民的游乐地：摩天轮 4 元/人、能看湖景（第三代已换新），碰碰车、旋转木马单价都便宜；玩完沿北山街散步去断桥。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-botanical-garden",
@@ -3215,7 +3179,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "市区里的大森林：玉泉看鱼、竹林散步、草坪野餐都适合低龄娃；人比西湖边少得多。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-taiziwan",
@@ -3230,7 +3194,7 @@
      "duration": "2–3 小时",
      "rainyOk": false,
      "tip": "大草坪、风车和小溪是娃放电的标配；3–4 月郁金香季人最多，务必提前预约并赶早场，平时则清净好逛。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-xixi",
@@ -3245,7 +3209,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "第一次来从周家村坐船进核心区最省腿；预算敏感就走北门免费线（福堤＋河渚街＋湿地博物馆），一样有水乡味，还不用买门票。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-liangzhu-park",
@@ -3260,7 +3224,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "在世界遗产里看小鹿、坐观光车逛五千年古城；园区大到必须坐车，先冲鹿苑再看莫角山宫殿区。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-xianghu",
@@ -3275,7 +3239,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "西湖的「姐妹湖」，人却少一大半：环湖骑行、湖边草坪、城山广场都舒服，和跨湖桥博物馆、长乔海洋公园连成湘湖亲子一日线。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-baita-park",
@@ -3290,7 +3254,7 @@
      "duration": "2–3 小时",
      "rainyOk": false,
      "tip": "老铁轨、绿皮火车和千年白塔，火车迷小朋友会走不动道；小火车周末常满座，建议提前在官方公众号预约。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-gongchenqiao",
@@ -3305,7 +3269,7 @@
      "duration": "2–3 小时",
      "rainyOk": false,
      "tip": "登拱宸桥看大运河，再逛桥西老街和扇、伞、刀剪剑博物馆；从武林门坐 3 元水上巴士过来，船上看运河最对味。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "hz-huagang",
@@ -3320,7 +3284,7 @@
      "duration": "2–3 小时",
      "rainyOk": false,
      "tip": "红鱼池喂鱼、看孔雀、大草坪撒欢，是低龄娃的西湖入门点；和太子湾、苏堤可以串成一条慢逛线。",
-     "verifiedDate": "2026-12-03"
+     "verifiedDate": "2026-12-10"
     }
    ],
    "events": [
@@ -3346,19 +3310,7 @@
      "periodText": "2026.9.27 – 2027.8.31（周一闭馆）",
      "age": "5–12 岁",
      "tip": "郭培的高定华服像从童话里走出来的，喜欢漂亮裙子的娃会看得挪不动脚；随丝绸博物馆免费参观，可一并逛儿童馆和织造坊。",
-     "verifiedDate": "2026-12-03"
-    },
-    {
-     "id": "ev-hz-congpu",
-     "name": "琮谱——良渚遗址发现九十周年特展",
-     "venue": "良渚博物院",
-     "placeId": "hz-liangzhu-museum",
-     "startDate": "2026-09-12",
-     "endDate": "2026-11-29",
-     "periodText": "2026.9.12 – 11.29（周一闭馆）",
-     "age": "7–12 岁",
-     "tip": "良渚玉琮专题大展，已于 11 月 29 日结束；和常设展连着看，先认认玉琮上的「神人兽面纹」再去古城遗址公园更带感。",
-     "verifiedDate": "2026-11-28"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "ev-hz-qitixiu",
@@ -3371,18 +3323,6 @@
      "age": "6–12 岁",
      "tip": "百老汇正版授权，20多个科学实验融进歌舞，带孩子“看见”空气的魔法；票价100–480元，全程高能互动，预售制、开票前下单等通知。",
      "verifiedDate": "2026-12-02"
-    },
-    {
-     "id": "ev-hz-haidi",
-     "name": "沉浸式海洋科幻之旅舞台剧《海底两万里》",
-     "venue": "大船剧院",
-     "placeId": "",
-     "startDate": "2026-12-12",
-     "endDate": "2026-12-12",
-     "periodText": "2026.12.12（周六）14:00/16:30，两场",
-     "age": "6–12 岁",
-     "tip": "凡尔纳经典搬上沉浸式舞台，鹦鹉螺号潜进深海，对抗风暴、漫步海底森林；票价180–480元，约70分钟，儿童凭票入场，提前订票。",
-     "verifiedDate": "2026-12-01"
     },
     {
      "id": "ev-hz-taipingnian",
@@ -3406,7 +3346,7 @@
      "periodText": "2026.12.27（周日）14:00/16:30，两场",
      "age": "3–12 岁",
      "tip": "坐标、拓扑、二进制、几何、光学五个互动秘境，边玩边学数学；票价 180–480 元，提前订票。",
-     "verifiedDate": "2026-12-06"
+     "verifiedDate": "2026-12-10"
     }
    ]
   },
@@ -3427,7 +3367,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "巴渝文化和三峡文物是主线，四楼常有免费临展；对面就是人民大礼堂，可一起逛。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-science",
@@ -3442,7 +3382,7 @@
      "duration": "一整天",
      "rainyOk": true,
      "tip": "低龄娃直奔儿童科学乐园，名额最紧张；逛完可到江北嘴江边看对岸洪崖洞。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-natural",
@@ -3457,7 +3397,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "恐龙骨架和动物标本是招牌，周末票放票就秒空，定好闹钟提前约；离主城约 40 分钟车程。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-hongyan",
@@ -3472,7 +3412,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "中共中央南方局和八路军驻重庆办事处旧址都在这里，是给大孩子讲《红岩》的源头；展陈文字多，低龄娃容易坐不住。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-art",
@@ -3487,7 +3427,7 @@
      "duration": "1–2 小时",
      "rainyOk": true,
      "tip": "就在解放碑边上，红色「筷子楼」本身就很出片；展览常换新，适合逛解放碑时顺路带娃看一场。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-planning",
@@ -3502,7 +3442,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "巨型重庆主城沙盘最震撼，孩子能一眼看懂两江四岸；出馆下楼就是弹子石老街，可以连着逛。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-library",
@@ -3517,7 +3457,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "少儿阅览区绘本多，周末常有亲子阅读活动；注意周一只有下午开放，别上午跑空。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-children-library",
@@ -3532,7 +3472,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "专门给孩子的图书馆，按年龄分区选书；就在园博园东门边，上午看书、下午逛园刚好拼成一天。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-industry",
@@ -3547,7 +3487,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "老重钢厂房里的百年蒸汽机和老火车头是小车迷最爱，人少清静；园区开阔有坡道，带小娃注意防晒。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-baiheliang",
@@ -3562,7 +3502,7 @@
      "duration": "1–2 小时",
      "rainyOk": true,
      "tip": "坐超长扶梯下到长江江底，透过观察窗看千年石鱼题刻，全世界独一份；离主城较远，高铁到涪陵北站约 40 分钟，建议留大半天。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-bayu-folk",
@@ -3577,7 +3517,7 @@
      "duration": "1–2 小时",
      "rainyOk": true,
      "tip": "雕花木床、老家具和巴渝婚俗展很接地气，馆就藏在碧津公园里，逛完顺手在公园放电；规模不大，别单独跑一趟。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-sichuan-opera",
@@ -3592,7 +3532,7 @@
      "duration": "1–2 小时",
      "rainyOk": true,
      "tip": "变脸脸谱和华丽戏服最吸引孩子，运气好能碰上艺术中心排练；适合住在人和、园博园一带顺路去。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-war-sites",
@@ -3607,7 +3547,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "陪都时期的老别墅群散落在山林里，是露天遗址群，要走不少坡路台阶，穿舒适鞋；可与南山植物园安排在同一天。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-zoo",
@@ -3622,7 +3562,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "20 多只大熊猫，数量全国数一数二，上午 9 点和下午 3 点前后最活跃；园内坡路多，推车走东二门路线更平缓。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-leheledu",
@@ -3637,7 +3577,7 @@
      "duration": "一整天",
      "rainyOk": false,
      "tip": "车行区坐观光车近距离看狮子老虎是招牌；离主城约 1 小时车程，建议留一整天，水上乐园只在夏季开放。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-hanhai",
@@ -3652,7 +3592,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "海底隧道和水母区最出片，轨道 3 号线学堂湾站步行可达；刚开园时人最少，表演场次先在公众号看好。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-ocean-world",
@@ -3667,7 +3607,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "藏在商场里的中小型海洋馆，胜在离市区近、雨天能兜底；先查好美人鱼和海狮表演时间再进去逛。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-central-park",
@@ -3682,7 +3622,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "约 200 亩阳光大草坪随便跑，带上帐篷、风筝和泡泡机；公园南北很长，导航到阳光草坡附近入口少走冤枉路。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-garden-expo",
@@ -3697,7 +3637,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "全国各地的园林缩微版一圈逛遍，园子大、坡又多，带娃建议坐电瓶车分段玩；少年儿童图书馆就在东门旁。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-hongen",
@@ -3712,7 +3652,7 @@
      "duration": "2–3 小时",
      "rainyOk": false,
      "tip": "傍晚登鸿恩阁看两江夜景是本地人私藏玩法，亮灯时间随季节调整；上山全是台阶，推车不友好，穿防滑鞋。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-nanshan-botanical",
@@ -3727,7 +3667,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "温室里比人高的仙人掌和热带植物是孩子最爱，春季看樱花、秋季闻桂花；上山路弯多，自驾慢行。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-eling",
@@ -3742,7 +3682,7 @@
      "duration": "1–2 小时",
      "rainyOk": false,
      "tip": "登瞰胜楼一次看尽两江，视野不输收费观景台；公园在山脊上，全程坡坎台阶，别推婴儿车，傍晚看日落最美。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-happy-valley",
@@ -3757,7 +3697,7 @@
      "duration": "一整天",
      "rainyOk": false,
      "tip": "低龄娃主攻超级飞侠区和欢乐时光区，很多项目有身高门槛，先在官方小程序查好身高要求再买票，免得娃进园干瞪眼。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-maya-beach",
@@ -3772,7 +3712,7 @@
      "duration": "一整天",
      "rainyOk": false,
      "tip": "一万平方米造浪池是西南最大，低龄区有宝贝水城；现在是冬季闭园期，等夏天开园再来，出发前先查当年开园日期。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-zhazidong",
@@ -3787,7 +3727,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "《红岩》原型地，内容沉重，建议先给大孩子讲过江姐的故事再来；两处之间有几公里山路，可坐景区摆渡车，台阶多、推车不便。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-shibati",
@@ -3802,7 +3742,7 @@
      "duration": "2–3 小时",
      "rainyOk": false,
      "tip": "从较场口一端进入是全程下坡的省力走法；200 多级石梯没有电梯，千万别推婴儿车，旁边的山城巷悬空栈道可顺路一起走。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-danzishi",
@@ -3817,7 +3757,7 @@
      "duration": "1–2 小时",
      "rainyOk": false,
      "tip": "依坡而建的老街层层向上，登顶看两江汇流和大剧院夜景角度一流；傍晚亮灯后来最美，石板路推车费劲，穿舒适鞋。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "cq-ciqikou",
@@ -3832,7 +3772,7 @@
      "duration": "2–3 小时",
      "rainyOk": false,
      "tip": "陈麻花、毛血旺是标配；节假日主街人挤人，带娃建议走后街和滨江路，石板路高低不平，穿舒适鞋、别推车。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     }
    ],
    "events": [
@@ -3846,7 +3786,7 @@
      "periodText": "2026.9.29 – 2027.1.3（周一闭馆）",
      "age": "6–12 岁",
      "tip": "免费看，讲巫山龙骨坡和早期人类考古，正好接上自然博物馆的化石话题；展期来源为馆方展览公告。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "ev-cq-matisse",
@@ -3858,7 +3798,7 @@
      "periodText": "2026.9.19 – 2027.2.21",
      "age": "6–12 岁",
      "tip": "大色块剪纸风最对孩子胃口，是很好的色彩启蒙展；展期据华龙网文艺资讯公布，购票方式以场馆官方渠道为准。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     },
     {
      "id": "ev-cq-community-art",
@@ -3906,7 +3846,7 @@
      "periodText": "2026.11.25 – 2027.2.28",
      "age": "6–12 岁",
      "tip": "馆藏条屏书画展，免费；展期据华龙网 2026-11-27 开幕报道。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-10"
     }
    ]
   },
@@ -5260,18 +5200,6 @@
      "age": "8–12 岁",
      "tip": "国内迄今规模最大的两晋十六国文物展，8 省 13 家博物馆 225 件文物；先给孩子讲讲「衣冠南渡」的故事再去，收获翻倍。",
      "verifiedDate": "2026-12-07"
-    },
-    {
-     "id": "ev-nj-shihu",
-     "name": "百读不解 百看不厌——石虎艺术大展",
-     "venue": "金陵美术馆（老门东内）",
-     "placeId": "nj-laomendong",
-     "startDate": "2026-10-20",
-     "endDate": "2026-11-29",
-     "periodText": "2026.10.20 – 11.29",
-     "age": "6–12 岁",
-     "tip": "免费观展，11 月 29 日就结束；大胆的水墨和豹猫题材孩子意外地爱看，逛完老门东正好顺路吃小吃。",
-     "verifiedDate": "2026-11-29"
     }
    ]
   },

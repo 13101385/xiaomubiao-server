@@ -1,6 +1,6 @@
 {
- "dataVersion": "202612100031",
- "generatedAt": "2026-12-10T00:31:26.003Z",
+ "dataVersion": "202612110024",
+ "generatedAt": "2026-12-11T00:24:28.203Z",
  "cities": [
   {
    "key": "beijing",
@@ -97,7 +97,7 @@
  "byCity": {
   "beijing": {
    "name": "北京",
-   "verifiedDate": "2026-12-05",
+   "verifiedDate": "2026-12-11",
    "places": [
     {
      "id": "cstm",
@@ -106,13 +106,13 @@
      "emoji": "🔬",
      "area": "朝阳区",
      "address": "朝阳区北辰东路5号",
-     "openHours": "周二至周日 9:30–17:00（16:00 停止入馆），周一闭馆（节假日除外）",
+     "openHours": "周二至周日 9:30–17:00（16:00 停止售票、16:30 停止检票），周一闭馆（节假日除外）",
      "ticket": "主展厅约30元、淡季约20元；儿童科学乐园30元/场；需提前实名预约购票",
      "age": "3–10 岁",
      "duration": "半天",
      "rainyOk": true,
      "tip": "动手玩科学的天花板：儿童科学乐园适合低龄，主展厅适合大孩子，分开预约。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "nnhm",
@@ -127,7 +127,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "恐龙化石和动物标本一网打尽，预约名额抢手，提前三天定闹钟。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "planetarium",
@@ -142,7 +142,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "天象厅的球幕星空是招牌，剧场票要单独买，热门场次提前订。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "ncm",
@@ -157,7 +157,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "「古代中国」基本陈列就是一部立体历史课，顺路逛天安门广场。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "capital-museum",
@@ -172,7 +172,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "讲老北京故事最全的地方，青铜器和佛像展都很能打。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "gmc",
@@ -187,7 +187,7 @@
      "duration": "约 2 小时",
      "rainyOk": true,
      "tip": "宝石厅和恐龙化石厅小而精，适合对石头、化石着迷的孩子。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "bam",
@@ -202,7 +202,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "五层楼的老车新车任看，小车迷能泡一整天，还有互动驾驶体验。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "crm-zhengyangmen",
@@ -217,7 +217,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "就在前门箭楼旁，中国第一条铁路的故事都在这，顺路逛大栅栏。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "military-museum",
@@ -232,22 +232,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "飞机大炮坦克一层摆满，军事迷孩子的快乐老家，周末名额紧。",
-     "verifiedDate": "2026-12-05"
-    },
-    {
-     "id": "air-museum",
-     "name": "中国航空博物馆",
-     "category": "museum",
-     "emoji": "✈️",
-     "area": "昌平区",
-     "address": "昌平区小汤山镇顺沙路",
-     "openHours": "9:00–17:00（16:00 停止入馆），周一闭馆",
-     "ticket": "免费，「中国航博」公众号登记入馆",
-     "age": "5–12 岁",
-     "duration": "半天",
-     "rainyOk": false,
-     "tip": "几百架真飞机露天排开超震撼，以户外展场为主，挑晴天去。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "crafts-museum",
@@ -262,7 +247,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "玉雕牙雕刺绣看花眼，常有非遗手工体验课可以现场上手。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "prince-gong",
@@ -277,7 +262,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "一半宅子一半园子，找「福」字碑是孩子最爱玩的寻宝环节。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "olympic-museum",
@@ -292,7 +277,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "鸟巢脚下的双奥故事，免预约说走就走，顺便打卡鸟巢水立方。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "nlc-kids",
@@ -307,7 +292,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "绘本和童书随便读的宝藏地，雨天带孩子来泡一下午最划算。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "capital-library",
@@ -322,7 +307,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "少儿阅览区大又亮，开到晚上七点半，放学后也能来读会儿书。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "laoniu",
@@ -337,7 +322,7 @@
      "duration": "单场约 2.5 小时",
      "rainyOk": true,
      "tip": "专为低龄娃设计的探索馆，玩水、建构、角色扮演全是动手项目。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "beijing-zoo",
@@ -352,7 +337,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "看大熊猫记得赶早，动物们上午最活跃，下午多半在睡午觉。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "beijing-aquarium",
@@ -367,7 +352,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "海底隧道和海豚表演是重头戏，可和动物园安排在同一天。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wild-zoo",
@@ -382,7 +367,7 @@
      "duration": "一天",
      "rainyOk": false,
      "tip": "坐小火车看散养猛兽，还能投喂小动物，值得留出一整天。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "fuguo-aquarium",
@@ -397,7 +382,7 @@
      "duration": "约 2 小时",
      "rainyOk": true,
      "tip": "市区里的海底隧道，美人鱼表演时间先查好再进场。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "botanical-garden",
@@ -412,7 +397,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "南园温室看热带植物，北园湖边捡落叶做标本，四季都有看头。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "summer-palace",
@@ -427,7 +412,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "昆明湖划船加长廊数彩画，一圈走下来就是一节户外历史课。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "temple-of-heaven",
@@ -442,7 +427,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "回音壁对着墙说话能传声，孩子百试不厌，还能看大爷抖空竹。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "beihai-park",
@@ -457,7 +442,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "白塔、九龙壁加划船，「让我们荡起双桨」的原唱地。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "yuyuantan",
@@ -472,7 +457,7 @@
      "duration": "2–3 小时",
      "rainyOk": false,
      "tip": "2块钱的快乐：喂鸭子、划船、草坪放风筝，春天樱花最出名。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "olympic-forest",
@@ -481,13 +466,13 @@
      "emoji": "🌲",
      "area": "朝阳区",
      "address": "朝阳区科荟路33号",
-     "openHours": "旺季 6:00–21:00（22:00 静园），淡季 6:00–20:00（21:00 静园）",
+     "openHours": "旺季（3月15日–11月15日）5:00–22:00；淡季（11月16日–次年3月14日）6:00–21:00",
      "ticket": "免费",
      "age": "2–12 岁",
      "duration": "半天",
      "rainyOk": false,
      "tip": "大草坪、湿地和小火车，带上平衡车和野餐垫能耗掉一下午。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "chaoyang-park",
@@ -502,7 +487,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "大门免费，里面游乐项目按需买，草坪露营区适合全家躺平。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "happy-valley",
@@ -517,7 +502,7 @@
      "duration": "一天",
      "rainyOk": false,
      "tip": "低龄区有专属温和项目，先量身高再排队，热门项目赶早场。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "shijingshan-park",
@@ -526,13 +511,13 @@
      "emoji": "🎠",
      "area": "石景山区",
      "address": "石景山区石景山路25号",
-     "openHours": "冬季（10月1日–次年3月31日）周一闭园，周二至周五 9:00–16:30，周六、周日及节假日 9:00–17:00；夏季时间以官方当日公告为准",
+     "openHours": "冬季周一闭园，周二至周日 9:00–17:00（16:30 停止入园）；夏季及特殊活动时间以官方当日公告为准",
      "ticket": "门票10元，游乐项目单独收费，通票另购更划算",
      "age": "3–12 岁",
      "duration": "半天",
      "rainyOk": false,
      "tip": "老牌游乐园价格亲民，摩天轮看首钢园，项目按个买不心疼。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "world-park",
@@ -547,7 +532,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "一天走遍世界地标，给孩子讲国家地理的活地图。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     }
    ],
    "events": [
@@ -561,7 +546,7 @@
      "periodText": "展期至 2027 年 1 月",
      "age": "4–12 岁",
      "tip": "火星车、火星基地沉浸体验，专为亲子设计的航天科普展。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "ev-heyu-nnhm",
@@ -573,7 +558,7 @@
      "periodText": "2026.9.15 – 12.13",
      "age": "5–12 岁",
      "tip": "免费公益展：两条大河的动物植物标本，讲清家门口的生态。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "ev-puxinyu-gong",
@@ -585,7 +570,7 @@
      "periodText": "2026.9.15 – 12.13",
      "age": "8–12 岁",
      "tip": "两位国画大师的真迹同框，逛王府顺带看大展。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "ev-jingtailan-gong",
@@ -609,7 +594,7 @@
      "periodText": "2026.10.31 – 2027.3.15",
      "age": "7–12 岁",
      "tip": "免费特展：长征主题文物联展，给大孩子的一堂现场历史课，看展先约国博门票。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "ev-bj-chibi",
@@ -621,7 +606,7 @@
      "periodText": "2026.12.18 19:00、12.19 14:00，两场",
      "age": "4–12 岁",
      "tip": "草船借箭、借东风、火烧赤壁搬上舞台，课本里的三国活了；票价108–480元，建议4岁+，儿童凭票入场，提前订票。",
-     "verifiedDate": "2026-12-05"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "ev-bj-wulixiu",
@@ -754,12 +739,24 @@
      "age": "4–12 岁",
      "tip": "中芭十二生肖主题芭蕾，孩子看芭蕾的入门之选；票价100–1026元，提前订票。",
      "verifiedDate": "2026-12-05"
+    },
+    {
+     "id": "ev-bj-changan",
+     "name": "儿童剧《长安在哪里》",
+     "venue": "京演·民族文化宫大剧院",
+     "placeId": "",
+     "startDate": "2026-12-11",
+     "endDate": "2026-12-12",
+     "periodText": "2026.12.11–12.12",
+     "age": "5–12 岁",
+     "tip": "以李白、王维等诗人为线索的儿童剧，把课本里的古诗搬上舞台；票价以官方售票为准，提前订票。",
+     "verifiedDate": "2026-12-11"
     }
    ]
   },
   "shanghai": {
    "name": "上海",
-   "verifiedDate": "2026-12-05",
+   "verifiedDate": "2026-12-11",
    "places": [
     {
      "id": "sh-museum-east",
@@ -1353,12 +1350,24 @@
      "age": "6–12 岁",
      "tip": "改编自几米绘本《星空》：两个孤独的孩子离城远行，在星空下找到友情与勇气；80 分钟，中文演出配中英字幕；票价 180–380 元，提前订票。",
      "verifiedDate": "2026-12-08"
+    },
+    {
+     "id": "ev-sh-shituoling",
+     "name": "西游记魔幻亲子舞台剧《降魔狮驼岭》",
+     "venue": "上海保利大剧院-大剧场",
+     "placeId": "",
+     "startDate": "2026-12-20",
+     "endDate": "2026-12-20",
+     "periodText": "2026.12.20（周日）14:00/16:30，两场",
+     "age": "4–12 岁",
+     "tip": "唐僧师徒勇闯狮驼岭，灯光特效加武术打斗，约70分钟无中场；票价80元起，提前订票。",
+     "verifiedDate": "2026-12-11"
     }
    ]
   },
   "guangzhou": {
    "name": "广州",
-   "verifiedDate": "2026-12-05",
+   "verifiedDate": "2026-12-11",
    "places": [
     {
      "id": "gz-guangdong-museum",
@@ -1879,7 +1888,7 @@
   },
   "shenzhen": {
    "name": "深圳",
-   "verifiedDate": "2026-12-05",
+   "verifiedDate": "2026-12-11",
    "places": [
     {
      "id": "sz-museum-history",
@@ -2391,7 +2400,7 @@
   },
   "chengdu": {
    "name": "成都",
-   "verifiedDate": "2026-12-05",
+   "verifiedDate": "2026-12-11",
    "places": [
     {
      "id": "cd-chengdu-museum",
@@ -2879,7 +2888,7 @@
   },
   "hangzhou": {
    "name": "杭州",
-   "verifiedDate": "2026-12-05",
+   "verifiedDate": "2026-12-11",
    "places": [
     {
      "id": "hz-zhejiang-museum-zhijiang",
@@ -3352,7 +3361,7 @@
   },
   "chongqing": {
    "name": "重庆",
-   "verifiedDate": "2026-12-05",
+   "verifiedDate": "2026-12-11",
    "places": [
     {
      "id": "cq-three-gorges",
@@ -3852,7 +3861,7 @@
   },
   "wuhan": {
    "name": "武汉",
-   "verifiedDate": "2026-12-05",
+   "verifiedDate": "2026-12-11",
    "places": [
     {
      "id": "wh-hubei-museum",
@@ -3867,7 +3876,7 @@
      "duration": "大半天",
      "rainyOk": true,
      "tip": "越王勾践剑和曾侯乙编钟是镇馆之宝，周末名额秒光，定好闹钟提前 5 天抢票；编钟演出场次以馆内公告为准，进馆先看场次表。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-wuhan-museum",
@@ -3882,7 +3891,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "省博抢不到票就来这里，人少不用约，青铜器和书画一样能看半天；地铁 2 号线汉口火车站直达，停车也方便。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-natural-museum",
@@ -3897,7 +3906,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "大河生命馆的大型动物标本像走进纪录片现场；门票花在园博园上，一张票两个地方一起玩，别只逛馆就走。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-science-museum",
@@ -3912,7 +3921,7 @@
      "duration": "半天",
      "rainyOk": true,
      "tip": "老客运港大楼改成的科技馆，宇宙、生命、水展厅都是动手玩的项目；周末热门展项排队久，建议开馆就到。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-library",
@@ -3927,7 +3936,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "少儿借阅区绘本和低幼读物很全，办张借阅证把周末变成亲子阅读日；周末上午人最少、座位最好找。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-children-library",
@@ -3942,7 +3951,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "专门给孩子的图书馆，低幼绘本区和千字屋创意空间是特色；「马良杯」书画赛、「楚童杯」读书汇等全市少儿活动常在这里发布。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-xinhai-museum",
@@ -3957,7 +3966,7 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "两个馆闭馆日正好错开，周一去北馆、周二去南馆都不扑空；红楼是首义地标，适合给大孩子现场讲武汉的历史。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-revolution-museum",
@@ -3972,7 +3981,7 @@
      "duration": "2 小时",
      "rainyOk": true,
      "tip": "农讲所旧址可以坐在老教室的课桌前听讲，代入感很强；和毛泽东同志旧居、中共五大会址在同一片，可以一线串着走。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-jianghanguan",
@@ -3980,14 +3989,14 @@
      "category": "museum",
      "emoji": "🕰️",
      "area": "江汉区",
-     "address": "江汉区沿江大道95号（江汉关大楼内）",
+     "address": "江汉区沿江大道129号（江汉关大楼内）",
      "openHours": "9:00–17:00（16:00 停止入馆），周一闭馆",
      "ticket": "免费，凭有效证件刷证入馆（2026 年 9 月起已取消线上预约）",
      "age": "6–12 岁",
      "duration": "1–2 小时",
      "rainyOk": true,
      "tip": "江汉关大楼本身就是文物，钟楼整点报时声传很远；看完出门就是江滩和江汉路，半天行程正好接上。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-planning-hall",
@@ -4002,7 +4011,7 @@
      "duration": "1–2 小时",
      "rainyOk": true,
      "tip": "注意周日不开门，亲子行程只能排周六；巨大的城市总规沙盘最吸娃，先在沙盘上找到自家小区再出门认路。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-art-museum",
@@ -4017,7 +4026,7 @@
      "duration": "2 小时",
      "rainyOk": true,
      "tip": "外墙上的红气球是江汉路地标；2026 武汉双年展期间汉口馆、琴台馆两馆联动，看展要预留大半天。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-baqi-memorial",
@@ -4032,7 +4041,7 @@
      "duration": "1 小时",
      "rainyOk": true,
      "tip": "藏在老租界洋房里的小纪念馆，人少安静；顺路把鄱阳街、黎黄陂路的老建筑一起逛了，是一堂现成的近代史课。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-zhangzhidong",
@@ -4047,7 +4056,7 @@
      "duration": "1–2 小时",
      "rainyOk": true,
      "tip": "注意只开到下午 3 点半，要赶早；盘龙造型的大楼本身很出片，看完去汉阳造园区逛逛文创小店。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-wuhan-university",
@@ -4056,13 +4065,13 @@
      "emoji": "🎓",
      "area": "武昌区",
      "address": "武昌区八一路299号（珞珈山）",
-     "openHours": "2026 年 5 月 13 日起取消社会公众日常进校预约，凭本人身份证从珞珈门、弘毅门步行入校；樱花季另行实名预约限流",
+     "openHours": "2026 年 5 月 13 日起取消社会公众日常进校预约，凭本人身份证从珞珈门、弘毅门步行入校；樱花季另行实名预约限流（开放安排以学校当日公告为准）",
      "ticket": "免费（樱花季须提前在学校官方渠道预约，未预约无法入校）",
      "age": "5–12 岁",
      "duration": "半天",
      "rainyOk": false,
      "tip": "非花季带孩子爬珞珈山、看老斋舍和樱花城堡很治愈；3 月花季千万别临时起意，预约通道只在花季开放且名额秒光。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-zoo",
@@ -4071,13 +4080,13 @@
      "emoji": "🐼",
      "area": "汉阳区",
      "address": "汉阳区动物园路60号（墨水湖畔）",
-     "openHours": "约 8:00–17:00（售票与停止入园时间以官方当日公告为准）",
-     "ticket": "成人 40 元、学生 20 元；6 岁以下或 1.2 米以下儿童免费（一名成人限带一名）",
+     "openHours": "9:00–17:00（17:00 停止入园，以官方当日公告为准）",
+     "ticket": "成人 40 元；7 周岁（含）–18 周岁（含）半价 20 元；7 周岁（不含）或 1.3 米（含）以下儿童免费（一名成人限带二名）",
      "age": "2–12 岁",
      "duration": "半天",
      "rainyOk": false,
      "tip": "2023 年改造后重新开放，大熊猫馆和非洲草原区是招牌；园区大坡也多，带小娃建议带推车或租代步车。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-eastlake-ocean",
@@ -4092,22 +4101,22 @@
      "duration": "2–3 小时",
      "rainyOk": true,
      "tip": "海底隧道是经典项目，同园飞鸟世界里有能近距离打招呼的水豚；和东湖绿道、梨园在同一片，玩完顺路骑行。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-polar-ocean",
-     "name": "武汉海昌极地海洋公园",
+     "name": "海合安武汉极地海洋公园",
      "category": "zoo",
      "emoji": "🐧",
      "area": "东西湖区",
      "address": "东西湖区金银潭大道96号",
-     "openHours": "9:30–17:00（16:30 停止入园，夜场活动以官方公告为准）",
-     "ticket": "全价约 240 元，平台常有优惠，以官方当日售票为准",
+     "openHours": "周一至周五 9:30–17:00（16:30 停止入园），周六、周日 9:30–18:00（17:30 停止入园）；夜场活动以官方公告为准",
+     "ticket": "成人约 179 元，平台常有优惠，以官方当日售票为准",
      "age": "3–12 岁",
      "duration": "大半天",
      "rainyOk": true,
      "tip": "白鲸、企鹅加极地大马戏是招牌；含表演的联票尽量提前一天在官方渠道买好，个别直播间套票次日才生效，别当天买了进不去。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-wildlife-kingdom",
@@ -4122,7 +4131,7 @@
      "duration": "大半天",
      "rainyOk": false,
      "tip": "在蔡甸，离市区远，适合自驾单独安排大半天，别和市区行程硬拼在同一天；坐观光车看散养动物是主要玩法。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-eastlake-greenway",
@@ -4137,7 +4146,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "全程平缓少台阶，骑行、滑板车、推婴儿车都友好；梨园进、磨山出的湖山线是经典亲子路线，游船单程约 38 元。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-eastlake-moshan",
@@ -4152,7 +4161,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "春天去樱园看夜樱，平时坐索道上磨山看东湖全景；非花季人少景美，大草坪适合野餐放电。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-eastlake-luoyan",
@@ -4161,13 +4170,13 @@
      "emoji": "🦢",
      "area": "洪山区",
      "address": "洪山区青王路（东湖落雁景区）",
-     "openHours": "8:00–18:00",
+     "openHours": "10月11日–次年4月19日 8:00–17:30，4月20日–10月10日 8:00–18:30（以景区公告为准）",
      "ticket": "门票 13 元",
      "age": "3–12 岁",
      "duration": "2–3 小时",
      "rainyOk": false,
      "tip": "东湖边最便宜的收费景区，竹筏、索桥和芦苇荡很有野趣，人也比磨山少，适合想安静放电的家庭。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-expo-garden",
@@ -4176,13 +4185,13 @@
      "emoji": "🎡",
      "area": "东西湖区",
      "address": "东西湖区武汉园博园（东门紧邻汉口里）",
-     "openHours": "约 9:00–17:00（停止入园时间以官方当日公告为准）",
+     "openHours": "日场 8:30–17:30（17:00 停止入园，以官方当日公告为准）",
      "ticket": "全价 60 元，中小学生 30 元；6 岁以下或 1.3 米以下儿童免费（一名成人限带两名）；毗邻的汉口里街区免费",
      "age": "3–12 岁",
      "duration": "大半天",
      "rainyOk": false,
      "tip": "全国各地的园林缩微在一个园子里，一天走遍「全国」；园内还有免费的自然博物馆，玩完去汉口里吃老汉口小吃。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-jiefang-park",
@@ -4197,7 +4206,7 @@
      "duration": "2–3 小时",
      "rainyOk": false,
      "tip": "市中心老牌大公园，鸽子广场喂鸽子是保留节目；树多荫凉，夏天遛娃不晒，还能顺路逛武汉天地。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-zhongshan-park",
@@ -4212,7 +4221,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "武汉娃的童年记忆：大门免费、游乐项目单买，碰碰车、小过山车按需消费，比大型主题乐园省钱可控。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-happy-valley",
@@ -4227,7 +4236,7 @@
      "duration": "一整天",
      "rainyOk": false,
      "tip": "低龄娃直奔甜品王国和欢乐海洋区，别一进门就去排大项目；夜场票便宜，但小娃能玩的项目关得早。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-hankou-beach",
@@ -4242,7 +4251,7 @@
      "duration": "2–3 小时",
      "rainyOk": false,
      "tip": "秋冬芦苇季和春天放风筝是招牌，大草坪随便跑；傍晚留到华灯初上，江对岸的灯光秀机位也在这里。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-tanhualin",
@@ -4257,7 +4266,7 @@
      "duration": "2–3 小时",
      "rainyOk": false,
      "tip": "老武昌的文艺街巷，带娃逛文创小店、吃小吃刚刚好；街区多坡道，推婴儿车建议走主街平缓段。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "wh-botanical-garden",
@@ -4272,7 +4281,7 @@
      "duration": "半天",
      "rainyOk": false,
      "tip": "中科院的植物园，景观温室里有热带雨林和食虫植物，四季有花展；和磨山、东湖绿道挨着，可以排在同一天。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     }
    ],
    "events": [
@@ -4286,7 +4295,7 @@
      "periodText": "2026.10.1 – 2027.5.30（周一闭馆）",
      "age": "6–12 岁",
      "tip": "22 个国家 370 多位艺术家 500 多件作品，是武汉今年最大的展；汉口馆外墙的红气球和周边街区橱窗展 24 小时免费看，馆内特展收费以美术馆公告为准。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "ev-wh-lixiaoxuan",
@@ -4298,7 +4307,7 @@
      "periodText": "2026.8.30 – 2027.2.26",
      "age": "8–12 岁",
      "tip": "四十多年水墨大型回顾展，还有数千方篆刻印稿，适合给大孩子做一次美术启蒙；合美术馆在藏龙岛，路程较远，建议顺路安排。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     },
     {
      "id": "ev-wh-hkcc",
@@ -4310,13 +4319,13 @@
      "periodText": "2026.12.25（周五）19:30，单场",
      "age": "5–12 岁",
      "tip": "香港儿童合唱团华中巡演武汉站新年音乐会，票价 50/100/150/200 元，以官方售票为准，提前订票。",
-     "verifiedDate": "2026-12-04"
+     "verifiedDate": "2026-12-11"
     }
    ]
   },
   "xian": {
    "name": "西安",
-   "verifiedDate": "2026-12-05",
+   "verifiedDate": "2026-12-11",
    "places": [
     {
      "id": "xa-shaanxi-history",
@@ -4765,7 +4774,7 @@
   },
   "nanjing": {
    "name": "南京",
-   "verifiedDate": "2026-12-05",
+   "verifiedDate": "2026-12-11",
    "places": [
     {
      "id": "nj-museum",
@@ -5205,7 +5214,7 @@
   },
   "harbin": {
    "name": "哈尔滨",
-   "verifiedDate": "2026-12-05",
+   "verifiedDate": "2026-12-11",
    "places": [
     {
      "id": "hb-provincial-museum",
@@ -5660,7 +5669,7 @@
   },
   "taiyuan": {
    "name": "太原",
-   "verifiedDate": "2026-12-05",
+   "verifiedDate": "2026-12-11",
    "places": [
     {
      "id": "ty-shanxi-museum",
@@ -5989,7 +5998,7 @@
   },
   "tianjin": {
    "name": "天津",
-   "verifiedDate": "2026-12-05",
+   "verifiedDate": "2026-12-11",
    "places": [
     {
      "id": "tj-natural-museum",
@@ -6367,7 +6376,20 @@
      "verifiedDate": "2026-12-09"
     }
    ],
-   "events": []
+   "events": [
+    {
+     "id": "ev-tj-monster-circus",
+     "name": "开心麻花奇幻冒险儿童剧《怪兽马戏团》",
+     "venue": "民园剧场",
+     "placeId": "",
+     "startDate": "2026-12-12",
+     "endDate": "2026-12-13",
+     "periodText": "2026.12.12–12.13",
+     "age": "4–12 岁",
+     "tip": "开心麻花的奇幻冒险儿童剧，马戏团题材互动感强；票价以官方售票为准，提前订票。",
+     "verifiedDate": "2026-12-11"
+    }
+   ]
   }
  }
 }

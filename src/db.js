@@ -370,10 +370,15 @@ function isParentRegistered(accountId) {
 /* ==================== 试卷（exams） ==================== */
 
 function createExam(exam) {
+  // 列名与参数同序一一对应；占位符由列数生成，防手写 VALUES 个数漂移
+  // （2026-12-15 P0：手写 14 个 ? 对 12 列，生成试卷提交即报
+  //  "14 values for 12 columns"，createPoster 同款一并修）
+  const columns = ['id', 'account_id', 'open_id', 'subject', 'grade', 'title', 'config', 'content', 'status', 'fail_reason', 'code', 'created_at'];
+  const values = [exam.id, exam.accountId, exam.openId || '', exam.subject, exam.grade, exam.title, exam.config, exam.content, exam.status || 'ready', exam.failReason || '', exam.code || '', exam.createdAt];
   return new Promise((resolve, reject) => {
     db.run(
-      'INSERT INTO exams (id, account_id, open_id, subject, grade, title, config, content, status, fail_reason, code, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      [exam.id, exam.accountId, exam.openId || '', exam.subject, exam.grade, exam.title, exam.config, exam.content, exam.status || 'ready', exam.failReason || '', exam.code || '', exam.createdAt],
+      'INSERT INTO exams (' + columns.join(', ') + ') VALUES (' + columns.map(() => '?').join(', ') + ')',
+      values,
       (err) => {
         if (err) reject(err);
         else resolve(exam);
@@ -567,10 +572,13 @@ function countExamsToday(accountId, startOfDay) {
 /* ==================== 手抄报（posters） ==================== */
 
 function createPoster(poster) {
+  // 同 createExam：占位符由列数生成，防手写个数漂移（2026-12-15 P0 同款）
+  const columns = ['id', 'account_id', 'open_id', 'theme', 'grade', 'title', 'source', 'config', 'content', 'image_url', 'variant', 'created_at'];
+  const values = [poster.id, poster.accountId, poster.openId || '', poster.theme, poster.grade, poster.title, poster.source, poster.config, poster.content, poster.imageUrl || '', poster.variant || '', poster.createdAt];
   return new Promise((resolve, reject) => {
     db.run(
-      'INSERT INTO posters (id, account_id, open_id, theme, grade, title, source, config, content, image_url, variant, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      [poster.id, poster.accountId, poster.openId || '', poster.theme, poster.grade, poster.title, poster.source, poster.config, poster.content, poster.imageUrl || '', poster.variant || '', poster.createdAt],
+      'INSERT INTO posters (' + columns.join(', ') + ') VALUES (' + columns.map(() => '?').join(', ') + ')',
+      values,
       (err) => {
         if (err) reject(err);
         else resolve(poster);

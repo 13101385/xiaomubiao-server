@@ -30,12 +30,10 @@ const chatRoutes = require('./routes/chat');
 const reminderRoutes = require('./routes/reminder'); const feedbackRoutes = require('./routes/feedback');
 const homeworkRoutes = require('./routes/homework');
 const weekendRoutes = require('./routes/weekend');
-const storiesRoutes = require('./routes/stories'); const classTaskRoutes = require('./routes/class-task');
 const welcomeRoutes = require('./routes/welcome');
 const analyticsRoutes = require('./routes/analytics');
 const familyRoutes = require('./routes/family');
 const adminRoutes = require('./routes/admin');
-const ttsRoutes = require('./routes/tts');
 const { startReminderScheduler } = require('./reminder-scheduler');
 const wxStats = require('./wx-stats');
 
@@ -95,10 +93,8 @@ app.use('/api/chat', chatRoutes);
 app.use('/api/reminder', reminderRoutes);
 app.use('/api/homework', homeworkRoutes);
 app.use('/api/weekend', weekendRoutes);
-app.use('/api/stories', storiesRoutes); app.use('/api/class-task', classTaskRoutes);
 app.use('/api/welcome', welcomeRoutes);
 app.use('/api/analytics', analyticsRoutes);
-app.use('/api/tts', ttsRoutes);
 app.use('/api/family', familyRoutes);
 app.use('/admin', express.static(path.join(__dirname, '..', 'public', 'admin'))); app.use('/api/admin', adminRoutes); app.use('/api', feedbackRoutes);
 // 睡前故事音频静态托管：story-audio/<故事id>.mp3（AI 合成语音，文件带 ID3 标识）
@@ -109,6 +105,10 @@ app.use('/welcome', express.static(path.join(__dirname, '..', 'public', 'welcome
 // word-audio/<包>-<序号>-ex.mp3（例句发音）、word-audio/img/<包>-<序号>.png（词卡配图）；
 // 发音为 AI 合成语音；文件名即词卡键、内容长期不变，故 immutable 长缓存
 app.use('/word-audio', express.static(path.join(__dirname, '..', 'word-audio'), { maxAge: '7d', immutable: true }));
+// 教学动画静态托管（试点② 2026-12-17）：learn-video/<slug>.mp4（程序生成动画，内容由 AI 生成，
+// 前端播放处标小字）；文件名即内容键、换内容升文件名，故 immutable 长缓存。单文件压到约 200KB 内，
+// 不占持久卷（随代码部署，磁盘满的手抄报卷不受影响）
+app.use('/learn-video', express.static(path.join(__dirname, '..', 'learn-video'), { maxAge: '7d', immutable: true }));
 
 // 错误处理
 app.use((err, req, res, next) => {
@@ -124,35 +124,6 @@ app.use((err, req, res, next) => {
 async function start() {
   try {
     await db.init();
-
-    // 磁盘治理测量（2026-11-28，只读）：DB 文件大小、空页、各大表占用，日志前缀 [DBSIZE]，不改任何数据
-    try {
-      const fsd = require('fs');
-      const dbDir = path.dirname(config.db.path);
-      let diskFree = -1;
-      try { const sf = fsd.statfsSync(dbDir); diskFree = sf.bavail * sf.bsize; } catch (e) {}
-      const fileSize = fsd.statSync(config.db.path).size;
-      let walSize = 0;
-      try { walSize = fsd.statSync(config.db.path + '-wal').size; } catch (e) {}
-      const pc = await db.getSql('PRAGMA page_count');
-      const fc = await db.getSql('PRAGMA freelist_count');
-      const ps = await db.getSql('PRAGMA page_size');
-      console.log('[DBSIZE] file=' + fileSize + ' wal=' + walSize + ' pageCount=' + (pc && pc.page_count) + ' freelist=' + (fc && fc.freelist_count) + ' pageSize=' + (ps && ps.page_size) + ' diskFree=' + diskFree);
-      const blobs = await db.getSql('SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(data)),0) AS bytes FROM poster_blobs');
-      console.log('[DBSIZE] poster_blobs n=' + (blobs && blobs.n) + ' bytes=' + (blobs && blobs.bytes));
-      const pl = await db.getSql('SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(content)),0)+COALESCE(SUM(LENGTH(config)),0) AS bytes FROM posters');
-      console.log('[DBSIZE] posters n=' + (pl && pl.n) + ' textBytes=' + (pl && pl.bytes));
-      const top = await db.allSql('SELECT account_id, COUNT(*) AS n FROM posters GROUP BY account_id ORDER BY n DESC LIMIT 8');
-      console.log('[DBSIZE] posters by account: ' + (top || []).map(r => r.account_id + '=' + r.n).join(' '));
-      const fam = await db.getSql('SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(payload)),0) AS bytes FROM family_data');
-      console.log('[DBSIZE] family_data n=' + (fam && fam.n) + ' bytes=' + (fam && fam.bytes));
-      const ana = await db.getSql('SELECT COUNT(*) AS n FROM analytics_events');
-      const exa = await db.getSql('SELECT COUNT(*) AS n FROM exams');
-      const usr = await db.getSql('SELECT COUNT(*) AS n FROM users');
-      console.log('[DBSIZE] analytics_events=' + (ana && ana.n) + ' exams=' + (exa && exa.n) + ' users=' + (usr && usr.n));
-    } catch (e) {
-      console.warn('[DBSIZE] 测量失败（不影响启动）:', e.message);
-    }
 
     // PM-87：异步生成与进程脱钩后，上个进程中断遗留的 generating 记录不会自己完成，
     // 启动时统一置 failed 并写明原因，家长可在「我的试卷」里一键重试

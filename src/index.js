@@ -30,10 +30,12 @@ const chatRoutes = require('./routes/chat');
 const reminderRoutes = require('./routes/reminder'); const feedbackRoutes = require('./routes/feedback');
 const homeworkRoutes = require('./routes/homework');
 const weekendRoutes = require('./routes/weekend');
+const storiesRoutes = require('./routes/stories'); const classTaskRoutes = require('./routes/class-task');
 const welcomeRoutes = require('./routes/welcome');
 const analyticsRoutes = require('./routes/analytics');
 const familyRoutes = require('./routes/family');
 const adminRoutes = require('./routes/admin');
+const ttsRoutes = require('./routes/tts');
 const { startReminderScheduler } = require('./reminder-scheduler');
 const wxStats = require('./wx-stats');
 
@@ -93,8 +95,10 @@ app.use('/api/chat', chatRoutes);
 app.use('/api/reminder', reminderRoutes);
 app.use('/api/homework', homeworkRoutes);
 app.use('/api/weekend', weekendRoutes);
+app.use('/api/stories', storiesRoutes); app.use('/api/class-task', classTaskRoutes);
 app.use('/api/welcome', welcomeRoutes);
 app.use('/api/analytics', analyticsRoutes);
+app.use('/api/tts', ttsRoutes);
 app.use('/api/family', familyRoutes);
 app.use('/admin', express.static(path.join(__dirname, '..', 'public', 'admin'))); app.use('/api/admin', adminRoutes); app.use('/api', feedbackRoutes);
 // 睡前故事音频静态托管：story-audio/<故事id>.mp3（AI 合成语音，文件带 ID3 标识）

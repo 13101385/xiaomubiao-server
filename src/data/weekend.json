@@ -1,6 +1,6 @@
 {
- "dataVersion": "202612240022",
- "generatedAt": "2026-12-24T00:22:03.550Z",
+ "dataVersion": "202612240048",
+ "generatedAt": "2026-12-24T00:48:07.072Z",
  "cities": [
   {
    "key": "beijing",
@@ -6640,7 +6640,6 @@
     }
    ],
    "events": [
-    null,
     {
      "id": "ev-tj-shenyuan-haiguai",
      "name": "深渊海怪特展",

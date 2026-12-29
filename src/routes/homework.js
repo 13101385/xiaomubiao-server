@@ -67,13 +67,16 @@ function buildPrompt(subject) {
   return [
     '你是一位小学/初中作业批改助手，正在协助家长批改' + (subj ? '「' + subj + '」' : '') + '作业。',
     '请仔细看这张作业照片，逐题识别并判断学生作答是否正确。',
+    '完整性要求（最重要）：先数清照片里一共有多少道小题（totalCount），再逐题列出；每个小题、每个填空、每个选择单独一条，不得把一大题里的多个小题合并成一条，不得跳过看不清的题（看不清也列出，verdict 用 unsure）；列完后核对 items 条数与 totalCount 一致、no 从 1 连续编号不缺号。',
     '',
     '只输出严格 JSON（不要任何其他文字、不要 markdown 代码块），格式如下：',
-    '{"items":[{"no":1,"stem":"题目原文（简要转写）","studentAnswer":"学生写下的答案","verdict":"correct","explanation":"一句话说明为什么对或错","knowledge":"这道题考查的知识点，如两位数乘法","cause":"","confidence":0.95}]}',
+    '{"totalCount":12,"items":[{"no":1,"stem":"题目原文（简要转写）","studentAnswer":"学生写下的答案","correctAnswer":"正确答案","verdict":"correct","explanation":"一句话说明为什么对或错","knowledge":"这道题考查的知识点，如两位数乘法","cause":"","confidence":0.95}]}',
+    '- totalCount：照片里小题总数（先数后列，如实填写）；',
     '',
     '字段要求：',
     '- no：题号，按照片中顺序从 1 开始；',
-    '- stem：题目原文，简要转写，不超过 80 字；',
+    '- stem：题目原文转写，长题干可只写要点，但小题本身不得省略或与别题合并；',
+    '- correctAnswer：这道题的正确答案（简要），判断不出给空字符串；',
     '- studentAnswer：学生写下的答案，看不清写空字符串；',
     '- verdict：只能是 correct（对）、wrong（错）、unsure（看不清或无法判断）；',
     '- explanation：一句话解析，面向家长说明对错原因，不超过 60 字；',
@@ -81,7 +84,7 @@ function buildPrompt(subject) {
     '- cause：仅在 verdict 为 wrong 时给错因建议，从「知识点未掌握」「概念混淆」「计算粗心」「审题不清」里选最贴切的一个；verdict 不是 wrong 或判断不出时给空字符串；',
     '- confidence：0 到 1 的小数，你对这道题判断的把握；',
     '看不清、题目残缺或答案缺失时 verdict 用 unsure 且 confidence 给低值，不要猜测。',
-    '最多识别 30 题。'
+    '每张照片最多列 30 题；超过 30 题时列前 30 题，totalCount 仍如实填总数。'
   ].join('\n');
 }
 
@@ -130,7 +133,7 @@ async function defaultAgnesVision(imageUrl, subject, promptText) {
       }
     ],
     temperature: 0.2,
-    max_tokens: 4096
+    max_tokens: 8192
   }, {
     headers: {
       'Authorization': 'Bearer ' + apiKey,
@@ -138,9 +141,13 @@ async function defaultAgnesVision(imageUrl, subject, promptText) {
     },
     timeout: timeoutMs
   });
-  const content = resp.data && resp.data.choices && resp.data.choices[0]
-    ? (resp.data.choices[0].message && resp.data.choices[0].message.content) || ''
-    : '';
+  const choice = resp.data && resp.data.choices && resp.data.choices[0];
+  if (choice && choice.finish_reason === 'length') {
+    const err = new Error('AI 输出被截断（题目太多）');
+    err.code = 'AI_TRUNCATED';
+    throw err;
+  }
+  const content = choice ? (choice.message && choice.message.content) || '' : '';
   if (!content) {
     const err = new Error('AI 未返回内容');
     err.code = 'AGNES_FAILED';
@@ -179,7 +186,7 @@ async function defaultArkVision(dataUrl, subject, promptText) {
       }
     ],
     temperature: 0.2,
-    max_tokens: 4096
+    max_tokens: 8192
   }, {
     headers: {
       'Authorization': 'Bearer ' + apiKey,
@@ -187,9 +194,13 @@ async function defaultArkVision(dataUrl, subject, promptText) {
     },
     timeout: 90000
   });
-  const content = resp.data && resp.data.choices && resp.data.choices[0]
-    ? (resp.data.choices[0].message && resp.data.choices[0].message.content) || ''
-    : '';
+  const choice = resp.data && resp.data.choices && resp.data.choices[0];
+  if (choice && choice.finish_reason === 'length') {
+    const err = new Error('AI 输出被截断（题目太多）');
+    err.code = 'AI_TRUNCATED';
+    throw err;
+  }
+  const content = choice ? (choice.message && choice.message.content) || '' : '';
   if (!content) {
     const err = new Error('AI 未返回内容');
     err.code = 'ARK_FAILED';
@@ -270,6 +281,7 @@ function normalizeItems(parsed) {
       no: Number.isInteger(noRaw) && noRaw >= 1 && noRaw <= MAX_ITEMS ? noRaw : i + 1,
       stem: clampText(it.stem != null ? it.stem : (it.question != null ? it.question : it.title), 300),
       studentAnswer: clampText(it.studentAnswer != null ? it.studentAnswer : (it.answer != null ? it.answer : it.student_answer), 200),
+      correctAnswer: clampText(it.correctAnswer != null ? it.correctAnswer : it.correct_answer, 200),
       verdict: normalizeVerdict(it.verdict != null ? it.verdict : (it.suggestion != null ? it.suggestion : it.result)),
       explanation: clampText(it.explanation != null ? it.explanation : (it.analysis != null ? it.analysis : it.reason), 200),
       knowledge: clampText(it.knowledge != null ? it.knowledge : (it.knowledgePoint != null ? it.knowledgePoint : it.topic), 60),
@@ -282,7 +294,11 @@ function normalizeItems(parsed) {
     err.code = 'AGNES_BAD_JSON';
     throw err;
   }
-  return items;
+  // 题数对账：totalCount 为模型自报应有题数（缺失/非法回 0，前端不编数）；
+  // truncated 表示应有>实得或原始条数超上限，前端据此明示不完整
+  const totalRaw = parsed && !Array.isArray(parsed) ? Number(parsed.totalCount) : 0;
+  const totalCount = Number.isInteger(totalRaw) && totalRaw > 0 ? totalRaw : 0;
+  return { items, totalCount, truncated: raw.length > MAX_ITEMS || (totalCount > 0 && totalCount > items.length) };
 }
 
 /**
@@ -472,23 +488,23 @@ router.post('/grade-photo', async (req, res) => {
     if (!rateAllowed(rateKey)) {
       return res.status(429).json({ ok: false, code: 'RATE_LIMITED', msg: '拍照批改太频繁了，请稍后再试' });
     }
-    let items = null;
+    let graded = null;
     let usedProvider = '';
     if (visionProvider() === 'ark') {
       try {
-        items = await gradeViaArk(buf, ext, subject);
+        graded = await gradeViaArk(buf, ext, subject);
         usedProvider = 'ark';
       } catch (arkErr) {
         // 兜底：方舟任何失败（额度耗尽/限流/异常/坏 JSON）自动回落 Agnes 再试
         console.error('[HOMEWORK] ark failed, fallback to agnes:', (arkErr && (arkErr.code || arkErr.message)) || 'unknown');
-        items = await gradeViaAgnes(buf, ext, req, subject);
+        graded = await gradeViaAgnes(buf, ext, req, subject);
         usedProvider = 'agnes';
       }
     } else {
-      items = await gradeViaAgnes(buf, ext, req, subject);
+      graded = await gradeViaAgnes(buf, ext, req, subject);
       usedProvider = 'agnes';
     }
-    res.json({ ok: true, data: { items, count: items.length, provider: usedProvider } });
+    res.json({ ok: true, data: { items: graded.items, count: graded.items.length, totalCount: graded.totalCount, truncated: graded.truncated, provider: usedProvider } });
   } catch (err) {
     const code = err && err.code ? err.code : '';
     if (code === 'PARAM') {
@@ -500,6 +516,10 @@ router.post('/grade-photo', async (req, res) => {
     if (/_NOT_CONFIGURED$/.test(code)) {
       console.error('[HOMEWORK] vision provider not configured:', code);
       return res.status(500).json({ ok: false, code, msg: 'AI 批改暂未开通，请先用手动批改' });
+    }
+    if (code === 'AI_TRUNCATED') {
+      console.error('[HOMEWORK] vision truncated:', err.message);
+      return res.status(502).json({ ok: false, code: 'AI_TRUNCATED', msg: '这张照片题目太多了，请分开拍（每张拍半页）再解析' });
     }
     if (/_BAD_JSON$/.test(code)) {
       console.error('[HOMEWORK] vision bad json:', err.message);
